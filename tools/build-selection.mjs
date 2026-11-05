@@ -262,10 +262,10 @@ function header(lang, paths) {
       <button class="sel-burger" type="button" aria-expanded="false" aria-controls="sel-drawer" aria-label="${esc(u.menu)}"><span></span><span></span></button>
       <nav class="sel-nav" aria-label="${esc(u.primaryNav)}">
         <ul>
-          <li><button class="sel-nav__trigger" type="button" aria-expanded="false" aria-controls="sel-mega">${esc(t(cfg.name, lang))}</button></li>
-          <li><a href="${L.collab}">${esc(u.collab)}</a></li>
-          <li><a href="${L.work}">${esc(u.work)}</a></li>
           <li><a href="${L.about}">${esc(u.about)}</a></li>
+          <li><a href="${L.work}">${esc(u.work)}</a></li>
+          <li><a href="${L.collab}">${esc(u.collab)}</a></li>
+          <li><button class="sel-nav__trigger" type="button" aria-expanded="false" aria-controls="sel-mega">${esc(t(cfg.name, lang))}</button></li>
         </ul>
       </nav>
     </div>
@@ -325,6 +325,9 @@ function drawer(lang, paths) {
     <button class="sel-drawer__close" type="button" aria-label="${esc(u.close)}"><span aria-hidden="true">×</span></button>
   </div>
   <nav class="sel-drawer__nav" aria-label="${esc(u.primaryNav)}">
+    <a class="sel-drawer__link" href="${L.about}">${esc(u.about)}</a>
+    <a class="sel-drawer__link" href="${L.work}">${esc(u.work)}</a>
+    <a class="sel-drawer__link" href="${L.collab}">${esc(u.collab)}</a>
     <details class="sel-drawer__group" open>
       <summary>${esc(t(cfg.name, lang))}</summary>
       <div class="sel-drawer__panel">
@@ -334,9 +337,6 @@ function drawer(lang, paths) {
         <ul class="sel-drawer__cols">${cfg.collections.map((c) => `<li><a href="${collectionPath(c, lang)}">${esc(t(c.name, lang))}</a></li>`).join('')}</ul>
       </div>
     </details>
-    <a class="sel-drawer__link" href="${L.collab}">${esc(u.collab)}</a>
-    <a class="sel-drawer__link" href="${L.work}">${esc(u.work)}</a>
-    <a class="sel-drawer__link" href="${L.about}">${esc(u.about)}</a>
     <a class="sel-drawer__link" href="${L.contact}">${esc(u.contact)}</a>
     <a class="sel-drawer__link sel-drawer__dolcevita" href="${L.journal}"><img src="/assets/logo/logo-dolce-vita.webp" alt="${esc(u.journalFull)}" width="718" height="310" loading="lazy"></a>
   </nav>
@@ -371,8 +371,8 @@ function footer(lang, paths) {
       <p class="sel-label">Georgiana</p>
       <ul>
         <li><a href="${L.about}">${esc(u.about)}</a></li>
-        <li><a href="${L.collab}">${esc(u.collab)}</a></li>
         <li><a href="${L.work}">${esc(u.work)}</a></li>
+        <li><a href="${L.collab}">${esc(u.collab)}</a></li>
         <li><a href="${L.journal}">${esc(u.journalFull)}</a></li>
         <li><a href="${L.contact}">${esc(u.contact)}</a></li>
       </ul>
@@ -738,9 +738,26 @@ previous.filter((p) => !outputs.has(p)).forEach((urlPath) => {
   }
 });
 
+// Root-relative links -> page-relative, so the site works under any base path (e.g. user.github.io/repo/).
+function relUrl(from, url) {
+  const [, p, rest] = url.match(/^([^?#]*)(.*)$/);
+  let r = path.posix.relative(from, p);
+  if (r && p.endsWith('/')) r += '/';
+  return (r || './') + rest;
+}
+function relativize(html, from) {
+  const fix = (url) => (url.startsWith('/') && !url.startsWith('//') ? relUrl(from, url) : url);
+  return html
+    .replace(/\b(href|src)="([^"]*)"/g, (_, attr, url) => `${attr}="${fix(url)}"`)
+    .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.split(',').map((part) => {
+      const [url, ...descriptor] = part.trim().split(/\s+/);
+      return [fix(url), ...descriptor].join(' ');
+    }).join(', ')}"`);
+}
+
 for (const [urlPath, html] of outputs) {
   fs.mkdirSync(path.dirname(toFile(urlPath)), { recursive: true });
-  fs.writeFileSync(toFile(urlPath), html);
+  fs.writeFileSync(toFile(urlPath), relativize(html, urlPath));
 }
 fs.writeFileSync(MANIFEST, JSON.stringify([...outputs.keys()], null, 2) + '\n');
 

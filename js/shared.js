@@ -102,6 +102,15 @@ const GG = (function () {
   };
   var MENU_DATA_URL = '/selection-data/menu.json';
 
+  // Site root derived from this script's URL (js/shared.js), so '/x' links also work under a sub-path.
+  var SITE_ROOT = (function () {
+    var s = document.currentScript;
+    return s && s.src ? new URL('../', s.src).pathname : '/';
+  })();
+  function siteUrl(p) {
+    return p && p.charAt(0) === '/' && p.charAt(1) !== '/' ? SITE_ROOT + p.slice(1) : p;
+  }
+
   function pageLang() {
     return (document.body && document.body.getAttribute('data-lang-current')) === 'ro' ? 'ro' : 'en';
   }
@@ -111,11 +120,11 @@ const GG = (function () {
     var lang = pageLang();
     var trigger = null;
     nav.querySelectorAll('.nav-center > li > a').forEach(function (a) {
-      if (!trigger && a.pathname === SELECTION[lang].url && !a.search && !a.hash) trigger = a;
+      if (!trigger && a.pathname === siteUrl(SELECTION[lang].url) && !a.search && !a.hash) trigger = a;
     });
     if (!trigger || !window.fetch || trigger.parentElement.querySelector('.nav-mega')) return;
 
-    fetch(MENU_DATA_URL)
+    fetch(siteUrl(MENU_DATA_URL))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) { if (data && data[lang]) buildMegaMenu(nav, trigger, data[lang]); })
       .catch(function () { /* the plain link still works */ });
@@ -144,12 +153,15 @@ const GG = (function () {
       var c = el('div', 'nav-mega-col');
       if (col.image) {
         var m = el('a', 'nav-mega-media');
-        m.href = col.url;
+        m.href = siteUrl(col.url);
         m.tabIndex = -1;
         m.setAttribute('aria-hidden', 'true');
         var img = el('img');
-        img.src = col.image.src;
-        if (col.image.srcset) { img.srcset = col.image.srcset; img.sizes = '20vw'; }
+        img.src = siteUrl(col.image.src);
+        if (col.image.srcset) {
+          img.srcset = col.image.srcset.split(',').map(function (part) { return siteUrl(part.trim()); }).join(', ');
+          img.sizes = '20vw';
+        }
         img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
@@ -158,13 +170,13 @@ const GG = (function () {
         c.appendChild(m);
       }
       var title = el('a', 'nav-mega-title', col.title);
-      title.href = col.url;
+      title.href = siteUrl(col.url);
       c.appendChild(title);
       var ul = el('ul');
       col.links.forEach(function (l) {
         var item = el('li');
         var a = el('a', '', l.label);
-        a.href = l.url;
+        a.href = siteUrl(l.url);
         item.appendChild(a);
         ul.appendChild(item);
       });
@@ -227,7 +239,7 @@ const GG = (function () {
     desktop.addEventListener('change', function () { close(); });
   }
 
-  /* ── Search index (root-relative URLs work from any page depth) ── */
+  /* ── Search index (root-relative URLs, resolved via siteUrl) ── */
   function buildSearchIndex(lang) {
     var ro = lang === 'ro';
     var base = ro ? '/ro' : '';
@@ -308,7 +320,7 @@ const GG = (function () {
       matches.slice(0, 8).forEach(function (it) {
         var li = document.createElement('li');
         var a = document.createElement('a');
-        a.href = it.u;
+        a.href = siteUrl(it.u);
         a.innerHTML = '<span class="search-result-title"></span><span class="search-result-kind"></span>';
         a.querySelector('.search-result-title').textContent = it.t;
         a.querySelector('.search-result-kind').textContent = it.k;
