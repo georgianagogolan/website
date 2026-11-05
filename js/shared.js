@@ -1,0 +1,402 @@
+/**
+ * shared.js — Common behaviour shared across all pages
+ * Navigation scroll/hide, hamburger menu, language switch, scroll reveal, footer year
+ */
+const GG = (function () {
+  'use strict';
+
+  /* ── Navigation scroll/hide ── */
+  function initNav() {
+    const nav = document.getElementById('nav');
+    const hb  = document.getElementById('nav-hamburger');
+    const mm  = document.getElementById('mobile-menu');
+    if (!nav) return;
+
+    // KW-style layout — move the hamburger to the left (first grid column)
+    if (hb && hb.parentElement !== nav) {
+      nav.insertBefore(hb, nav.firstChild);
+    }
+
+    enhanceNavCenter(nav);
+
+    let lastScroll = 0;
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+      if (window.scrollY > 400) {
+        nav.classList.toggle('nav-hidden', window.scrollY > lastScroll);
+      } else {
+        nav.classList.remove('nav-hidden');
+      }
+      lastScroll = window.scrollY;
+    }, { passive: true });
+
+    // Hamburger / mobile menu
+    if (hb && mm) {
+      var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+      // The hamburger turns into the close (×) button, so it stays in the focus loop.
+      function getFocusable() {
+        return [hb].concat(Array.prototype.slice.call(mm.querySelectorAll(FOCUSABLE))
+          .filter(function (el) { return el.offsetParent !== null; }));
+      }
+
+      // Trap Tab focus within the open menu
+      function trapFocus(e) {
+        if (e.key !== 'Tab') return;
+        var f = getFocusable();
+        if (!f.length) return;
+        var first = f[0];
+        var last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+
+      function openMenu() {
+        hb.classList.add('is-open');
+        mm.classList.add('is-open');
+        hb.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('menu-open'); // lock background scroll
+        document.addEventListener('keydown', trapFocus);
+        // Move focus to the first menu link for keyboard users
+        var f = getFocusable();
+        if (f.length > 1) f[1].focus();
+      }
+      function closeMenu() {
+        hb.classList.remove('is-open');
+        mm.classList.remove('is-open');
+        hb.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
+        document.removeEventListener('keydown', trapFocus);
+      }
+
+      hb.addEventListener('click', function () {
+        hb.classList.contains('is-open') ? closeMenu() : openMenu();
+      });
+
+      // Close when a nav link is clicked
+      mm.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // ESC key closes the menu
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mm.classList.contains('is-open')) {
+          closeMenu();
+          hb.focus();
+        }
+      });
+    }
+
+    initSearch(nav);
+  }
+
+  /* ── The Selection: keep name/URL in sync with selection-data/section.json ── */
+  var SELECTION = {
+    en: { url: '/selection/', name: 'The Selection' },
+    ro: { url: '/ro/selectie/', name: 'Selecția' }
+  };
+  var MENU_DATA_URL = '/selection-data/menu.json';
+
+  function pageLang() {
+    return (document.body && document.body.getAttribute('data-lang-current')) === 'ro' ? 'ro' : 'en';
+  }
+
+  /* ── Desktop mega menu for The Selection (columns written by tools/build-selection.mjs) ── */
+  function enhanceNavCenter(nav) {
+    var lang = pageLang();
+    var trigger = null;
+    nav.querySelectorAll('.nav-center > li > a').forEach(function (a) {
+      if (!trigger && a.pathname === SELECTION[lang].url && !a.search && !a.hash) trigger = a;
+    });
+    if (!trigger || !window.fetch || trigger.parentElement.querySelector('.nav-mega')) return;
+
+    fetch(MENU_DATA_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data && data[lang]) buildMegaMenu(nav, trigger, data[lang]); })
+      .catch(function () { /* the plain link still works */ });
+  }
+
+  function buildMegaMenu(nav, trigger, data) {
+    var li = trigger.parentElement;
+    var desktop = window.matchMedia('(min-width: 1201px)');
+    var hover = window.matchMedia('(hover: hover)');
+    var timer = null;
+    // Set while focus is returned to the trigger after Escape, so focusin does not reopen the panel.
+    var suppressFocusOpen = false;
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+
+    var panel = el('div', 'nav-mega');
+    panel.id = 'nav-mega';
+    panel.hidden = true;
+    var inner = el('div', 'nav-mega-inner');
+    data.columns.forEach(function (col) {
+      var c = el('div', 'nav-mega-col');
+      if (col.image) {
+        var m = el('a', 'nav-mega-media');
+        m.href = col.url;
+        m.tabIndex = -1;
+        m.setAttribute('aria-hidden', 'true');
+        var img = el('img');
+        img.src = col.image.src;
+        if (col.image.srcset) { img.srcset = col.image.srcset; img.sizes = '20vw'; }
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        if (col.image.focus) img.style.objectPosition = col.image.focus;
+        m.appendChild(img);
+        c.appendChild(m);
+      }
+      var title = el('a', 'nav-mega-title', col.title);
+      title.href = col.url;
+      c.appendChild(title);
+      var ul = el('ul');
+      col.links.forEach(function (l) {
+        var item = el('li');
+        var a = el('a', '', l.label);
+        a.href = l.url;
+        item.appendChild(a);
+        ul.appendChild(item);
+      });
+      c.appendChild(ul);
+      inner.appendChild(c);
+    });
+    panel.appendChild(inner);
+    // Inside the trigger's <li> so Tab moves from the trigger straight into the panel.
+    li.appendChild(panel);
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', 'nav-mega');
+
+    function open() {
+      clearTimeout(timer);
+      if (!desktop.matches || !panel.hidden) return;
+      panel.hidden = false;
+      nav.classList.add('mega-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    function close(returnFocus) {
+      clearTimeout(timer);
+      if (panel.hidden) return;
+      panel.hidden = true;
+      nav.classList.remove('mega-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) { suppressFocusOpen = true; trigger.focus(); suppressFocusOpen = false; }
+    }
+
+    li.addEventListener('mouseenter', function () {
+      if (!hover.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(open, 120);
+    });
+    li.addEventListener('mouseleave', function () {
+      if (!hover.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(close, 220);
+    });
+    li.addEventListener('focusin', function () { if (!suppressFocusOpen) open(); });
+    li.addEventListener('focusout', function (e) {
+      if (!li.contains(e.relatedTarget)) close();
+    });
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      open();
+      var first = panel.querySelector('.nav-mega-title');
+      if (first) first.focus();
+    });
+    // Touch screens at desktop width: first tap opens the menu, second tap follows the link.
+    trigger.addEventListener('click', function (e) {
+      if (!hover.matches && panel.hidden && desktop.matches) { e.preventDefault(); open(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) close(li.contains(document.activeElement));
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !li.contains(e.target)) close();
+    });
+    desktop.addEventListener('change', function () { close(); });
+  }
+
+  /* ── Search index (root-relative URLs work from any page depth) ── */
+  function buildSearchIndex(lang) {
+    var ro = lang === 'ro';
+    var base = ro ? '/ro' : '';
+    var journal = base + '/designingladolcevita/';
+    function art(slug) { return journal + slug + '/'; }
+    var P = ro ? 'Pagină' : 'Page';
+    var J = ro ? 'Jurnal' : 'Journal';
+    return [
+      { t: ro ? 'Despre' : 'About', u: base + '/#about', k: P },
+      { t: ro ? 'Proiecte selectate' : 'Selected Work', u: base + '/#work', k: P },
+      { t: 'Designing La Dolce Vita', u: journal, k: J },
+      { t: SELECTION[lang].name, u: SELECTION[lang].url, k: SELECTION[lang].name },
+      { t: ro ? 'Colaborări' : 'Collaborations', u: base + '/#proof', k: P },
+      { t: 'Contact', u: base + '/#contact', k: P },
+      { t: ro ? 'Politică de confidențialitate' : 'Privacy Policy', u: base + '/privacy-policy/', k: P },
+      { t: 'Abau Metal Decor', u: art('abau-metal-decor'), k: J },
+      { t: 'BIFE-SIM 2026', u: art('bife-sim-2026'), k: J },
+      { t: 'Mihai Gurei — Milano Design Week', u: art('mihai-gurei-interview'), k: J },
+      { t: 'Talenti — Salone del Mobile', u: art('talenti-salone-2026'), k: J },
+      { t: 'Baxter Journey', u: art('baxter-journey'), k: J },
+      { t: 'Baxter Made in Italy', u: art('baxter-made-in-italy'), k: J },
+      { t: 'Milano Agenda', u: art('milano-agenda'), k: J },
+      { t: ro ? 'Cum e la Milano Design Week' : 'What Milano Design Week feels like', u: art('what-milano-feels-like'), k: J },
+      { t: 'Mariner — The Architecture of Water', u: art('mariner-brand-spotlight'), k: J }
+    ];
+  }
+
+  /* ── Search overlay (injected once per page) ── */
+  function initSearch(nav) {
+    var right = nav.querySelector('.nav-right');
+    if (!right) {
+      right = document.createElement('div');
+      right.className = 'nav-right';
+      nav.appendChild(right);
+    }
+    if (nav.querySelector('.nav-search')) return;
+
+    var lang = (document.body && document.body.getAttribute('data-lang-current')) === 'ro' ? 'ro' : 'en';
+    var label = lang === 'ro' ? 'Caută' : 'Search';
+    var index = buildSearchIndex(lang);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-search';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/></svg>';
+    right.appendChild(btn);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'search-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', label);
+    overlay.innerHTML =
+      '<button type="button" class="search-overlay-close" aria-label="' + (lang === 'ro' ? 'Închide căutarea' : 'Close search') + '">' +
+        '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><line x1="1" y1="1" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="15" y1="1" x2="1" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '</button>' +
+      '<div class="search-box"><input type="search" class="search-input" placeholder="' + (lang === 'ro' ? 'Caută…' : 'Search…') + '" aria-label="' + label + '" autocomplete="off"></div>' +
+      '<ul class="search-results" aria-live="polite"></ul>';
+    document.body.appendChild(overlay);
+
+    var input = overlay.querySelector('.search-input');
+    var results = overlay.querySelector('.search-results');
+    var closeBtn = overlay.querySelector('.search-overlay-close');
+
+    function render(q) {
+      var query = q.trim().toLowerCase();
+      results.innerHTML = '';
+      if (!query) return;
+      var matches = index.filter(function (it) { return it.t.toLowerCase().indexOf(query) !== -1; });
+      if (!matches.length) {
+        var empty = document.createElement('li');
+        empty.innerHTML = '<span class="search-empty">' + (lang === 'ro' ? 'Niciun rezultat.' : 'No results.') + '</span>';
+        results.appendChild(empty);
+        return;
+      }
+      matches.slice(0, 8).forEach(function (it) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = it.u;
+        a.innerHTML = '<span class="search-result-title"></span><span class="search-result-kind"></span>';
+        a.querySelector('.search-result-title').textContent = it.t;
+        a.querySelector('.search-result-kind').textContent = it.k;
+        li.appendChild(a);
+        results.appendChild(li);
+      });
+    }
+
+    function open() {
+      overlay.classList.add('is-open');
+      document.body.classList.add('menu-open');
+      setTimeout(function () { input.focus(); }, 50);
+    }
+    function close() {
+      overlay.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      input.value = '';
+      results.innerHTML = '';
+      btn.focus();
+    }
+
+    btn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    input.addEventListener('input', function () { render(input.value); });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+    });
+  }
+
+  /* ── Language switch (redirect-based) ── */
+  function initLangSwitch() {
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-lang]');
+      if (!btn) return;
+
+      const nextLang = btn.getAttribute('data-lang');
+      const currentLang = document.body && document.body.getAttribute('data-lang-current');
+      if (!nextLang || nextLang === currentLang) return;
+
+      const target = document.body && document.body.getAttribute(
+        nextLang === 'ro' ? 'data-lang-ro' : 'data-lang-en'
+      );
+      if (target) {
+        // Preserve the current section hash so the user stays at the same section
+        const hash = window.location.hash;
+        window.location.href = target + hash;
+      }
+    });
+  }
+
+  /* ── Scroll reveal ── */
+  function initReveal(opts) {
+    const threshold = (opts && opts.threshold) || 0.08;
+    const els = document.querySelectorAll('.rv');
+    if (!els.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: threshold, rootMargin: '0px 0px -40px 0px' });
+
+    els.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ── Footer copyright year ── */
+  function initFooterYear() {
+    const year = new Date().getFullYear();
+    document.querySelectorAll('.footer-copy').forEach(function (el) {
+      el.textContent = el.textContent.replace(/\d{4}/, year);
+    });
+  }
+
+  /* ── Public API ── */
+  return {
+    initNav: initNav,
+    initLangSwitch: initLangSwitch,
+    initReveal: initReveal,
+    initFooterYear: initFooterYear
+  };
+})();
+

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://georgianagogolan.com/sitemap.xml
+LLMs: https://georgianagogolan.com/llms.txt

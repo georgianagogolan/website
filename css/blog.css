@@ -1,0 +1,342 @@
+/*
+ * blog.css -- shared styles for Designing La Dolce Vita journal & article pages
+ * Extracted from inline <style> blocks to enable caching and reduce duplication.
+ */
+
+/* ── Blog header two-column layout ── */
+.blog-header-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s7);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .blog-header-inner { grid-template-columns: 1fr; gap: var(--s5); }
+}
+
+.blog-header-desc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding-top: var(--s7); /* align roughly with h1 */
+}
+.blog-header-desc p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--cream-mid);
+}
+.blog-header-desc p:first-child {
+  font-size: 1rem;
+  color: var(--cream);
+}
+
+/* === Journal index -- article card grid (from designingladolcevita/index.html) === */
+/* ── Article grid ── */
+  .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s6) var(--s5);
+  }
+  @media (max-width: 960px) { .journal-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .journal-grid { grid-template-columns: 1fr; } }
+
+  .jcard--featured { grid-column: span 2; }
+  @media (max-width: 600px) { .jcard--featured { grid-column: span 1; } }
+
+  /* ── Card ── */
+  .jcard {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-card, var(--bg-elevated));
+    border-radius: var(--radius, 14px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: border-color 0.55s var(--ease, ease), transform 0.55s var(--ease, ease), box-shadow 0.55s var(--ease, ease);
+  }
+  .jcard:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-7px);
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+  }
+
+  .jcard-img { overflow: hidden; background: var(--bg-elevated); }
+  .jcard-img img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.1s var(--ease, ease);
+  }
+  .jcard--featured .jcard-img img { aspect-ratio: 21 / 9; }
+  @media (max-width: 600px) { .jcard--featured .jcard-img img { aspect-ratio: 16 / 9; } }
+  .jcard:hover .jcard-img img { transform: scale(1.05); }
+
+  .jcard-body {
+    padding: var(--s4) var(--s5) var(--s5);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .jcard-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    flex-wrap: wrap;
+    margin-bottom: var(--s3);
+  }
+  .jcard-tag {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft, rgba(174,251,58,0.12));
+    border: 1px solid var(--accent-soft, rgba(174,251,58,0.12));
+    padding: 0.3em 0.7em;
+    border-radius: 100px;
+  }
+  .jcard-date { font-size: 0.72rem; color: var(--cream-mid); }
+  .jcard h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--s2);
+    color: var(--cream);
+  }
+  .jcard--featured h3 { font-size: clamp(1.2rem, 2.8vw, 1.65rem); }
+  .jcard p {
+    font-size: 0.88rem;
+    color: var(--cream-mid);
+    line-height: 1.65;
+    margin: 0 0 var(--s4);
+    flex: 1;
+  }
+  .jcard-cta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-top: auto;
+  }
+  .jcard[hidden] { display: none; }
+
+  /* Tighter gap between header and article grid */
+  .blog-header + .section { padding-top: clamp(1.5rem, 3vw, 3rem); }
+
+/* === Article -- three-image row, side-by-side pair, Q&A, pull-quote (from mihai-gurei-interview) === */
+/* ── Three-image row ── */
+  .img-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s4);
+    margin: var(--s5) 0;
+  }
+  .img-trio figure {
+    margin: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    aspect-ratio: 23 / 34;
+  }
+  .img-trio figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  @media (max-width: 767px) {
+    .img-trio { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 480px) and (max-width: 767px) {
+    .img-trio { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── Side-by-side image pair ── */
+  .img-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+    margin: var(--s5) 0;
+  }
+  .img-pair figure {
+    margin: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    aspect-ratio: 23 / 34;
+  }
+  .img-pair figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  @media (max-width: 600px) {
+    .img-pair { grid-template-columns: 1fr; }
+  }
+
+  /* ── Smaller hero h1 on mobile ── */
+  /* Override overflow:hidden so long titles are never clipped */
+  .series-hero { overflow: visible; }
+  /* The bg image is absolutely positioned inset:0 — it won't overflow */
+
+  /* Desktop: cap article hero title so it doesn't crowd the subtitle */
+  .series-hero-content h1 {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.18;
+    margin-bottom: var(--s3);
+  }
+
+  @media (max-width: 900px) {
+    .series-hero-content h1 {
+      font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+      line-height: 1.25;
+    }
+  }
+  @media (max-width: 768px) {
+    .series-hero-content h1 {
+      font-size: clamp(1.5rem, 5.5vw, 2rem);
+      line-height: 1.28;
+    }
+  }
+
+  /* ── Smaller hero h1 on mobile ── */
+  .mdw-post-body p.qa-question {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+    margin: var(--s5) 0 var(--s2);
+    line-height: 1.45;
+  }
+  .mdw-post-body p.qa-question:first-of-type { margin-top: var(--s4); }
+
+  /* ── Trends list ── */
+  .trends-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0 var(--s4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+  }
+  .trends-list li {
+    padding-left: var(--s4);
+    border-left: 3px solid var(--accent);
+    font-size: 0.95rem;
+    color: var(--cream-mid);
+    line-height: 1.6;
+  }
+  .trends-list li strong {
+    display: block;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 0.2em;
+  }
+
+  /* ── Pull quote ── */
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    margin: var(--s5) 0;
+    padding: var(--s3) var(--s5);
+    background: rgba(174,251,58,0.05);
+    border-radius: 0 4px 4px 0;
+  }
+  .pull-quote p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+/* === Article -- agenda styles (from milano-agenda) === */
+/* ── Agenda-specific styles ── */
+  .mdw-post-body .mdw-img img,
+  .agenda-img img { width: 100%; height: auto; border-radius: 3px; display: block; }
+  .agenda-img { margin: var(--s6) 0; }
+  /* Unified body text colour */
+  .single-post-wrap p { color: var(--cream-mid); }
+  /* Restore accent colour for label/time elements */
+  .single-post-wrap .agenda-day-label,
+  .single-post-wrap .agenda-day-location,
+  .single-post-wrap .agenda-slot-time { color: var(--accent); }
+
+  .agenda-day { margin: var(--s8) 0 var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid rgba(240,235,227,0.12); }
+  .agenda-day-label { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  .agenda-day h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 700; margin: 0 0 4px; color: var(--cream); line-height: 1.25; }
+  .agenda-day-location { font-size: 0.82rem; color: var(--accent); margin: 0; }
+
+  .agenda-slot { margin: var(--s5) 0 var(--s4); }
+  .agenda-slot-time { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s1); }
+  .agenda-slot h3 { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 400; margin: 0 0 var(--s2); }
+
+  .capacity-note { display: inline-block; font-size: 0.78rem; color: var(--cream-mid); background: rgba(240,235,227,0.06); border: 1px solid rgba(240,235,227,0.1); border-radius: 3px; padding: 3px 10px; margin-top: var(--s2); }
+
+  .agenda-transition { font-style: italic; color: var(--cream-mid); font-size: 0.92rem; margin: var(--s4) 0; padding-left: var(--s3); border-left: 2px solid var(--accent); }
+
+  .agenda-cta-box { background: var(--bg-elevated); border: 1px solid rgba(174,251,58,0.25); border-radius: 6px; padding: var(--s5); margin: var(--s7) 0 var(--s4); text-align: center; }
+  .agenda-cta-box h3 { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 400; color: var(--cream); margin-top: 0; }
+  .agenda-cta-box p { color: var(--cream-mid); margin: var(--s2) 0 var(--s4); }
+
+  .agenda-closing { text-align: center; font-style: italic; color: var(--cream-mid); margin-top: var(--s5); }
+
+/* === Article -- person card (from what-milano-feels-like) === */
+/* ── Person card: photo left, text right on desktop ── */
+  .mdw-person {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--s4);
+    align-items: start;
+    margin: var(--s5) 0;
+  }
+  .mdw-person .mdw-img { margin: 0; }
+  .mdw-person .mdw-img img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
+  .mdw-person-text p { margin-top: 0; }
+  .mdw-person-name { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: var(--s1); color: var(--cream); }
+  @media (max-width: 767px) {
+    .mdw-person { grid-template-columns: 1fr; }
+    .mdw-person .mdw-img img { aspect-ratio: 4 / 3; }
+  }
+  @media (min-width: 1200px) {
+    .mdw-person { grid-template-columns: 420px 1fr; }
+  }
+  /* Designer list */
+  .mdw-designers-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0 var(--s4);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mdw-designers-list li {
+    font-size: 0.95rem;
+    color: var(--cream-mid);
+  }
+
+/* === Related Articles -- styles for the related articles section at the end of blog.css === */
+.related-articles { border-top: var(--border); }
+.related-articles-header { margin-bottom: var(--s6); }
+.related-articles-header .eyebrow { display: block; margin-bottom: var(--s3); }
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s5);
+}
+@media (max-width: 600px) { .related-grid { grid-template-columns: 1fr; } }
+.related-articles-cta {
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: var(--border);
+  font-size: 0.9rem;
+  color: var(--cream-mid);
+}
+.related-articles-cta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.related-articles-cta a:hover { text-decoration: underline; }

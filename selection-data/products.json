@@ -1,0 +1,195 @@
+[
+  {
+    "slug": "bucla-sofa",
+    "order": 1,
+    "name": { "en": "Bucla Sofa", "ro": "Canapeaua Bucla" },
+    "brand": "Placeholder Atelier",
+    "city": { "en": "Bucharest", "ro": "București" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "furniture",
+    "subcategory": "sofas-armchairs",
+    "collections": ["month", "made-in-romania"],
+    "price": { "type": "from", "amount": "€3,400" },
+    "why": {
+      "en": "Placeholder: it curves around a room the way a conversation does, and the bouclé softens even the coldest light.",
+      "ro": "Text de test: se curbează în jurul camerei ca o conversație, iar bouclé-ul înmoaie chiar și cea mai rece lumină."
+    },
+    "description": {
+      "en": "Placeholder description. A low, curved three-seat sofa upholstered in a dense wool bouclé, built on a solid beech frame with feather-wrapped cushions. Made to order in two lengths.",
+      "ro": "Descriere de test. O canapea joasă, curbată, cu trei locuri, tapițată cu bouclé dens din lână, pe structură din fag masiv, cu perne învelite în puf. Realizată la comandă în două lungimi."
+    },
+    "dimensions": { "en": "W 280 × D 105 × H 72 cm", "ro": "L 280 × A 105 × Î 72 cm" },
+    "materials": { "en": "Wool bouclé, solid beech, feather and foam", "ro": "Bouclé din lână, fag masiv, puf și burete" },
+    "showroom": {
+      "name": "Placeholder Showroom",
+      "address": { "en": "Str. Exemplu 10, Bucharest, Romania", "ro": "Str. Exemplu 10, București, România" },
+      "hours": { "en": "Mon–Fri 10:00–19:00 · Sat 11:00–16:00", "ro": "Lun–Vin 10:00–19:00 · Sâm 11:00–16:00" }
+    },
+    "url": "https://example.com/bucla-sofa",
+    "photos": [
+      { "src": "assets/pictures/project-cielo-aperto.webp", "focus": "50% 66%", "zoom": 1.45, "temporary": true, "alt": { "en": "Curved cream bouclé sofa in front of a fluted travertine wall", "ro": "Canapea curbată crem din bouclé în fața unui perete canelat din travertin" } },
+      { "src": "assets/pictures/project-arco-intimo.webp", "focus": "15% 70%", "zoom": 1.6, "temporary": true, "alt": { "en": "Bouclé sofa with a dark round coffee table", "ro": "Canapea bouclé cu o măsuță rotundă închisă la culoare" } }
+    ]
+  },
+  {
+    "slug": "luna-paper-pendant",
+    "order": 2,
+    "name": { "en": "Luna Paper Pendant", "ro": "Pendulul Luna" },
+    "brand": "Placeholder Studio",
+    "city": { "en": "Milan", "ro": "Milano" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "lighting",
+    "subcategory": "pendants",
+    "collections": ["month", "from-milan"],
+    "price": { "type": "from", "amount": "€420" },
+    "why": {
+      "en": "Placeholder: it turns a dining table into the warmest place in the house, without ever looking like it tried.",
+      "ro": "Text de test: transformă masa în cel mai cald loc din casă, fără să pară că a încercat."
+    },
+    "description": {
+      "en": "Placeholder description. A hand-pleated rice-paper globe on a slim brass suspension. The paper diffuses the light into a soft, even glow.",
+      "ro": "Descriere de test. Un glob din hârtie de orez plisată manual, pe o suspensie subțire din alamă. Hârtia difuzează lumina într-o strălucire moale și uniformă."
+    },
+    "dimensions": { "en": "Ø 55 × H 46 cm · cable 200 cm", "ro": "Ø 55 × Î 46 cm · cablu 200 cm" },
+    "materials": { "en": "Rice paper, brushed brass", "ro": "Hârtie de orez, alamă periată" },
+    "showroom": {
+      "name": "Placeholder Gallery Milano",
+      "address": { "en": "Via Esempio 5, Milan, Italy", "ro": "Via Esempio 5, Milano, Italia" },
+      "hours": { "en": "Tue–Sat 10:00–19:00", "ro": "Mar–Sâm 10:00–19:00" }
+    },
+    "url": "https://example.com/luna-pendant",
+    "photos": [
+      { "src": "assets/pictures/project-pietra-viva.webp", "focus": "50% 38%", "zoom": 1.8, "temporary": true, "alt": { "en": "Paper globe pendant over a round dining table", "ro": "Pendul sferic din hârtie deasupra unei mese rotunde" } },
+      { "src": "assets/pictures/project-materia-calda.webp", "focus": "4% 46%", "zoom": 1.8, "temporary": true, "alt": { "en": "Paper pendant glowing beside an open shelving divider", "ro": "Pendul din hârtie aprins lângă un separator cu rafturi" } },
+      { "src": "", "alt": { "en": "Detail of the pleated paper", "ro": "Detaliu al hârtiei plisate" } }
+    ]
+  },
+  {
+    "slug": "travertino-fluted-panel",
+    "order": 3,
+    "name": { "en": "Travertino Fluted Panel", "ro": "Panoul canelat Travertino" },
+    "brand": "Placeholder Pietra",
+    "city": { "en": "Verona", "ro": "Verona" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "materials",
+    "subcategory": "stone-cladding",
+    "collections": ["from-milan"],
+    "price": { "type": "request" },
+    "why": {
+      "en": "Placeholder: in low light the flutes draw shadows like pencil lines; it is the most quiet drama a wall can have.",
+      "ro": "Text de test: în lumină joasă, canelurile desenează umbre ca niște linii de creion; este cea mai liniștită dramă pe care o poate avea un perete."
+    },
+    "description": {
+      "en": "Placeholder description. Unfilled travertine cut into deep vertical flutes, supplied as interlocking panels for walls and kitchen islands.",
+      "ro": "Descriere de test. Travertin nechituit, tăiat în caneluri verticale adânci, livrat în panouri îmbinabile pentru pereți și insule de bucătărie."
+    },
+    "dimensions": { "en": "Panel 60 × 120 cm · 3 cm thick", "ro": "Panou 60 × 120 cm · grosime 3 cm" },
+    "materials": { "en": "Unfilled Roman travertine, honed finish", "ro": "Travertin roman nechituit, finisaj șlefuit mat" },
+    "showroom": {
+      "name": "Placeholder Stone Gallery",
+      "address": { "en": "Corso Esempio 22, Milan, Italy", "ro": "Corso Esempio 22, Milano, Italia" },
+      "hours": { "en": "Mon–Fri 9:00–18:00", "ro": "Lun–Vin 9:00–18:00" }
+    },
+    "url": "https://example.com/travertino-panel",
+    "photos": [
+      { "src": "assets/pictures/project-luce-dorata.webp", "focus": "28% 18%", "zoom": 2, "temporary": true, "alt": { "en": "Fluted travertine wall in warm side light", "ro": "Perete canelat din travertin în lumină laterală caldă" } },
+      { "src": "assets/pictures/project-arco-intimo.webp", "focus": "10% 35%", "zoom": 1.9, "temporary": true, "alt": { "en": "Close view of travertine flutes behind a sofa", "ro": "Caneluri din travertin în spatele unei canapele" } }
+    ]
+  },
+  {
+    "slug": "terra-velvet-sectional",
+    "order": 4,
+    "name": { "en": "Terra Velvet Sectional", "ro": "Canapeaua modulară Terra" },
+    "brand": "Placeholder Casa",
+    "city": { "en": "Cluj-Napoca", "ro": "Cluj-Napoca" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "furniture",
+    "subcategory": "sofas-armchairs",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€5,200" },
+    "why": {
+      "en": "Placeholder: rust velvet on oak floors, the colour of late afternoon, and deep enough to disappear into with a book.",
+      "ro": "Text de test: catifea ruginie pe parchet de stejar, culoarea după-amiezii târzii, și suficient de adâncă cât să dispari în ea cu o carte."
+    },
+    "description": {
+      "en": "Placeholder description. A modular low sectional in cotton velvet. Modules can be combined into straight, corner or island layouts.",
+      "ro": "Descriere de test. O canapea modulară joasă, din catifea de bumbac. Modulele se pot combina în configurații drepte, de colț sau insulă."
+    },
+    "dimensions": { "en": "Corner layout W 320 × D 220 × H 68 cm", "ro": "Configurație de colț L 320 × A 220 × Î 68 cm" },
+    "materials": { "en": "Cotton velvet, solid pine frame, high-resilience foam", "ro": "Catifea de bumbac, structură din pin masiv, burete de înaltă reziliență" },
+    "showroom": {
+      "name": "Placeholder Atelier Cluj",
+      "address": { "en": "Str. Exemplu 3, Cluj-Napoca, Romania", "ro": "Str. Exemplu 3, Cluj-Napoca, România" },
+      "hours": { "en": "Mon–Sat 10:00–18:00", "ro": "Lun–Sâm 10:00–18:00" }
+    },
+    "url": "https://example.com/terra-sectional",
+    "photos": [
+      { "src": "assets/pictures/project-terra-concept.webp", "focus": "40% 72%", "zoom": 1.4, "temporary": true, "alt": { "en": "Rust velvet sectional on a woven rug", "ro": "Canapea modulară din catifea ruginie pe un covor țesut" } },
+      { "src": "", "alt": { "en": "Velvet texture detail", "ro": "Detaliu al texturii de catifea" } }
+    ]
+  },
+  {
+    "slug": "linea-shelving-divider",
+    "order": 5,
+    "name": { "en": "Linea Shelving Divider", "ro": "Separatorul Linea" },
+    "brand": "Placeholder Metal Works",
+    "city": { "en": "Timișoara", "ro": "Timișoara" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "furniture",
+    "subcategory": "storage",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€2,900" },
+    "why": {
+      "en": "Placeholder: it divides a room without closing it, so the light keeps travelling and the books become architecture.",
+      "ro": "Text de test: împarte camera fără să o închidă, așa că lumina circulă în continuare, iar cărțile devin arhitectură."
+    },
+    "description": {
+      "en": "Placeholder description. A floor-to-ceiling divider of thin blackened-steel rods with smoked-glass shelves, made to measure for each room.",
+      "ro": "Descriere de test. Un separator din tije subțiri de oțel brunat, de la podea la tavan, cu polițe din sticlă fumurie, realizat pe măsură pentru fiecare cameră."
+    },
+    "dimensions": { "en": "Made to measure · up to H 300 cm", "ro": "La comandă · până la Î 300 cm" },
+    "materials": { "en": "Blackened steel, smoked tempered glass", "ro": "Oțel brunat, sticlă securizată fumurie" },
+    "showroom": {
+      "name": "Placeholder Design Store",
+      "address": { "en": "Bd. Exemplu 8, Timișoara, Romania", "ro": "Bd. Exemplu 8, Timișoara, România" },
+      "hours": { "en": "Mon–Fri 10:00–18:00", "ro": "Lun–Vin 10:00–18:00" }
+    },
+    "url": "https://example.com/linea-divider",
+    "photos": [
+      { "src": "assets/pictures/project-materia-calda.webp", "focus": "62% 50%", "zoom": 1.2, "temporary": true, "alt": { "en": "Black steel rod shelving divider with books", "ro": "Separator din tije de oțel negru, cu cărți" } },
+      { "src": "assets/pictures/project-luce-dorata.webp", "focus": "90% 45%", "zoom": 1.5, "temporary": true, "alt": { "en": "Steel shelving divider beside a fluted wall", "ro": "Separator din oțel lângă un perete canelat" } }
+    ]
+  },
+  {
+    "slug": "notte-glass-side-table",
+    "order": 6,
+    "name": { "en": "Notte Glass Side Table", "ro": "Măsuța Notte" },
+    "brand": "Placeholder Vetro",
+    "city": { "en": "Venice", "ro": "Veneția" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "furniture",
+    "subcategory": "tables",
+    "collections": ["month", "from-milan"],
+    "price": { "type": "from", "amount": "€780" },
+    "why": {
+      "en": "Placeholder: a small block of amber light next to the bed; it makes a bedside feel like a still life.",
+      "ro": "Text de test: un mic bloc de lumină chihlimbarie lângă pat; face din noptieră o natură statică."
+    },
+    "description": {
+      "en": "Placeholder description. A cylindrical side table in hand-cast tinted glass, each piece slightly different in tone and thickness.",
+      "ro": "Descriere de test. O măsuță cilindrică din sticlă colorată turnată manual, fiecare piesă ușor diferită ca nuanță și grosime."
+    },
+    "dimensions": { "en": "Ø 40 × H 50 cm", "ro": "Ø 40 × Î 50 cm" },
+    "materials": { "en": "Hand-cast amber glass", "ro": "Sticlă chihlimbarie turnată manual" },
+    "showroom": {
+      "name": "Placeholder Vetro Showroom",
+      "address": { "en": "Via Esempio 14, Milan, Italy", "ro": "Via Esempio 14, Milano, Italia" },
+      "hours": { "en": "Tue–Sat 11:00–19:00", "ro": "Mar–Sâm 11:00–19:00" }
+    },
+    "url": "https://example.com/notte-side-table",
+    "photos": [
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "60% 85%", "zoom": 1.7, "temporary": true, "alt": { "en": "Amber glass side table beside an upholstered bed", "ro": "Măsuță din sticlă chihlimbarie lângă un pat tapițat" } },
+      { "src": "", "alt": { "en": "Glass side table, studio shot", "ro": "Măsuța din sticlă, fotografie de studio" } }
+    ]
+  }
+]
