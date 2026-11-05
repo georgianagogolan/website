@@ -19,7 +19,7 @@
   --bg-elevated: #191917;
   --line: rgba(240, 235, 227, 0.06);
   --line-strong: rgba(240, 235, 227, 0.14);
-  --focus-ring: rgba(174, 251, 58, 0.35);
+  --focus-ring: var(--accent);
 
   /* Typography */
   --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
@@ -691,22 +691,22 @@ body.menu-open { overflow: hidden; }
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  opacity: 0;
-  animation: kenBurnsReveal 1.5s ease 0.6s forwards, kenBurns 30s ease-in-out 2.1s infinite alternate;
+  /* Scale only: an opacity fade would delay Largest Contentful Paint. */
+  animation: kenBurnsReveal 1.5s ease both, kenBurns 30s ease-in-out 1.5s infinite alternate;
 }
 @keyframes kenBurns {
   0%   { transform: scale(1); }
   100% { transform: scale(1.07); }
 }
 @keyframes kenBurnsReveal {
-  from { opacity: 0; transform: scale(1.08); }
-  to   { opacity: 1; transform: scale(1); }
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .hero-bg img {
     animation: none;
-    opacity: 1;
     transform: none;
   }
   .hero-content {
@@ -1275,17 +1275,27 @@ h1.hero-name {
     gap: 10px;
     margin-top: var(--s4);
   }
+  .reels-dots { gap: 4px; }
+  /* 32px touch target around an 8px visible dot */
   .reels-dot {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .reels-dot::before {
+    content: '';
     width: 8px;
     height: 8px;
     border-radius: 50%;
     border: 1.5px solid var(--cream-mid, #999);
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
     transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   }
-  .reels-dot.is-active {
+  .reels-dot.is-active::before {
     background: var(--accent);
     border-color: var(--accent);
     transform: scale(1.25);
@@ -1706,6 +1716,8 @@ h1.hero-name {
   display: none;
 }
 .form-success.is-visible { display: block; }
+.form-status:empty { display: none; }
+.form-status a { color: inherit; text-decoration: underline; }
 
 
 /* ═══════════════════════════════════════
@@ -2123,10 +2135,13 @@ h1.hero-name {
 /* ═══════════════════════════════════════
    REVEAL ANIMATIONS
    ═══════════════════════════════════════ */
-.rv {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* Hidden only when scripts can reveal it; without JS everything stays visible. */
+@media (scripting: enabled) {
+  .rv {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
 }
 .rv.is-visible { opacity: 1; transform: translateY(0); }
 .rv-d1 { transition-delay: 0.08s; }

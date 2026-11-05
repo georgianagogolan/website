@@ -5,6 +5,64 @@
 const GG = (function () {
   'use strict';
 
+  /* ── Strings created by scripts (page copy lives in the HTML) ── */
+  var STRINGS = {
+    en: {
+      required: 'Please fill in this field.',
+      email: 'Please enter a valid email address.',
+      sending: 'Sending…',
+      contactSuccess: 'Thank you. Your message has been sent and I will be in touch shortly.',
+      newsletterSuccess: 'Thank you — you’re subscribed!',
+      consent: 'Please tick this box to continue.',
+      serverError: 'Something went wrong and your message was not sent. Please try again, or email me at ',
+      newsletterError: 'Something went wrong. Please try again in a moment.'
+    },
+    ro: {
+      required: 'Te rugăm să completezi acest câmp.',
+      email: 'Te rugăm să introduci o adresă de email validă.',
+      sending: 'Se trimite…',
+      contactSuccess: 'Mulțumesc. Mesajul tău a fost trimis și îți voi răspunde în curând.',
+      newsletterSuccess: 'Mulțumim — te-ai abonat cu succes!',
+      consent: 'Te rugăm să bifezi această casetă pentru a continua.',
+      serverError: 'Ceva nu a funcționat și mesajul nu a fost trimis. Te rog să încerci din nou sau să îmi scrii la ',
+      newsletterError: 'Ceva nu a funcționat. Te rugăm să încerci din nou peste câteva momente.'
+    }
+  };
+  function t(key) { return STRINGS[pageLang()][key]; }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function isEmail(v) { return EMAIL_RE.test(v); }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function scrollBehavior() { return prefersReducedMotion() ? 'auto' : 'smooth'; }
+
+  // Runs each init step on its own so one failure cannot leave the page half-initialised.
+  function run(steps) {
+    steps.forEach(function (fn) {
+      try { fn(); } catch (err) { console.error(err); }
+    });
+  }
+
+  /* ── Focus trap for modal overlays ── */
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function trapFocus(e, elements) {
+    if (e.key !== 'Tab' || !elements.length) return;
+    var first = elements[0];
+    var last = elements[elements.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+  function visible(list) {
+    return Array.prototype.filter.call(list, function (el) { return el.offsetParent !== null; });
+  }
+
   /* ── Navigation scroll/hide ── */
   function initNav() {
     const nav = document.getElementById('nav');
@@ -32,36 +90,19 @@ const GG = (function () {
 
     // Hamburger / mobile menu
     if (hb && mm) {
-      var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
       // The hamburger turns into the close (×) button, so it stays in the focus loop.
       function getFocusable() {
-        return [hb].concat(Array.prototype.slice.call(mm.querySelectorAll(FOCUSABLE))
-          .filter(function (el) { return el.offsetParent !== null; }));
+        return [hb].concat(visible(mm.querySelectorAll(FOCUSABLE)));
       }
 
-      // Trap Tab focus within the open menu
-      function trapFocus(e) {
-        if (e.key !== 'Tab') return;
-        var f = getFocusable();
-        if (!f.length) return;
-        var first = f[0];
-        var last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      function onMenuKey(e) { trapFocus(e, getFocusable()); }
 
       function openMenu() {
         hb.classList.add('is-open');
         mm.classList.add('is-open');
         hb.setAttribute('aria-expanded', 'true');
         document.body.classList.add('menu-open'); // lock background scroll
-        document.addEventListener('keydown', trapFocus);
+        document.addEventListener('keydown', onMenuKey);
         // Move focus to the first menu link for keyboard users
         var f = getFocusable();
         if (f.length > 1) f[1].focus();
@@ -71,7 +112,7 @@ const GG = (function () {
         mm.classList.remove('is-open');
         hb.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('menu-open');
-        document.removeEventListener('keydown', trapFocus);
+        document.removeEventListener('keydown', onMenuKey);
       }
 
       hb.addEventListener('click', function () {
@@ -277,7 +318,7 @@ const GG = (function () {
     }
     if (nav.querySelector('.nav-search')) return;
 
-    var lang = (document.body && document.body.getAttribute('data-lang-current')) === 'ro' ? 'ro' : 'en';
+    var lang = pageLang();
     var label = lang === 'ro' ? 'Caută' : 'Search';
     var index = buildSearchIndex(lang);
 
@@ -329,14 +370,18 @@ const GG = (function () {
       });
     }
 
+    function onOverlayKey(e) { trapFocus(e, visible(overlay.querySelectorAll(FOCUSABLE))); }
+
     function open() {
       overlay.classList.add('is-open');
       document.body.classList.add('menu-open');
+      overlay.addEventListener('keydown', onOverlayKey);
       setTimeout(function () { input.focus(); }, 50);
     }
     function close() {
       overlay.classList.remove('is-open');
       document.body.classList.remove('menu-open');
+      overlay.removeEventListener('keydown', onOverlayKey);
       input.value = '';
       results.innerHTML = '';
       btn.focus();
@@ -408,7 +453,13 @@ const GG = (function () {
     initNav: initNav,
     initLangSwitch: initLangSwitch,
     initReveal: initReveal,
-    initFooterYear: initFooterYear
+    initFooterYear: initFooterYear,
+    lang: pageLang,
+    t: t,
+    isEmail: isEmail,
+    prefersReducedMotion: prefersReducedMotion,
+    scrollBehavior: scrollBehavior,
+    run: run
   };
 })();
 

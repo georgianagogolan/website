@@ -3,7 +3,7 @@
     "slug": "bucla-sofa",
     "order": 1,
     "name": { "en": "Bucla Sofa", "ro": "Canapeaua Bucla" },
-    "brand": "Placeholder Atelier",
+    "brand": "Atelier Ondă",
     "city": { "en": "Bucharest", "ro": "București" },
     "country": { "en": "Romania", "ro": "România" },
     "category": "furniture",
@@ -11,18 +11,18 @@
     "collections": ["month", "made-in-romania"],
     "price": { "type": "from", "amount": "€3,400" },
     "why": {
-      "en": "Placeholder: it curves around a room the way a conversation does, and the bouclé softens even the coldest light.",
-      "ro": "Text de test: se curbează în jurul camerei ca o conversație, iar bouclé-ul înmoaie chiar și cea mai rece lumină."
+      "en": "It curves around a room the way a conversation does, and the bouclé softens even the coldest winter light.",
+      "ro": "Se curbează în jurul camerei ca o conversație, iar bouclé-ul înmoaie chiar și cea mai rece lumină de iarnă."
     },
     "description": {
-      "en": "Placeholder description. A low, curved three-seat sofa upholstered in a dense wool bouclé, built on a solid beech frame with feather-wrapped cushions. Made to order in two lengths.",
-      "ro": "Descriere de test. O canapea joasă, curbată, cu trei locuri, tapițată cu bouclé dens din lână, pe structură din fag masiv, cu perne învelite în puf. Realizată la comandă în două lungimi."
+      "en": "A low, curved three-seat sofa upholstered in a dense wool bouclé, built on a solid beech frame with feather-wrapped cushions. Made to order in Bucharest in two lengths and four natural tones.",
+      "ro": "O canapea joasă, curbată, cu trei locuri, tapițată cu bouclé dens din lână, pe structură din fag masiv, cu perne învelite în puf. Realizată la comandă în București, în două lungimi și patru nuanțe naturale."
     },
     "dimensions": { "en": "W 280 × D 105 × H 72 cm", "ro": "L 280 × A 105 × Î 72 cm" },
     "materials": { "en": "Wool bouclé, solid beech, feather and foam", "ro": "Bouclé din lână, fag masiv, puf și burete" },
     "showroom": {
-      "name": "Placeholder Showroom",
-      "address": { "en": "Str. Exemplu 10, Bucharest, Romania", "ro": "Str. Exemplu 10, București, România" },
+      "name": "Atelier Ondă Showroom",
+      "address": { "en": "Str. Icoanei 14, Bucharest, Romania", "ro": "Str. Icoanei 14, București, România" },
       "hours": { "en": "Mon–Fri 10:00–19:00 · Sat 11:00–16:00", "ro": "Lun–Vin 10:00–19:00 · Sâm 11:00–16:00" }
     },
     "url": "https://example.com/bucla-sofa",
@@ -35,7 +35,7 @@
     "slug": "luna-paper-pendant",
     "order": 2,
     "name": { "en": "Luna Paper Pendant", "ro": "Pendulul Luna" },
-    "brand": "Placeholder Studio",
+    "brand": "Studio Carta",
     "city": { "en": "Milan", "ro": "Milano" },
     "country": { "en": "Italy", "ro": "Italia" },
     "category": "lighting",
@@ -43,32 +43,31 @@
     "collections": ["month", "from-milan"],
     "price": { "type": "from", "amount": "€420" },
     "why": {
-      "en": "Placeholder: it turns a dining table into the warmest place in the house, without ever looking like it tried.",
-      "ro": "Text de test: transformă masa în cel mai cald loc din casă, fără să pară că a încercat."
+      "en": "It turns a dining table into the warmest place in the house, without ever looking like it tried.",
+      "ro": "Transformă masa în cel mai cald loc din casă, fără să pară vreodată că a încercat."
     },
     "description": {
-      "en": "Placeholder description. A hand-pleated rice-paper globe on a slim brass suspension. The paper diffuses the light into a soft, even glow.",
-      "ro": "Descriere de test. Un glob din hârtie de orez plisată manual, pe o suspensie subțire din alamă. Hârtia difuzează lumina într-o strălucire moale și uniformă."
+      "en": "A hand-pleated rice-paper globe on a slim brushed-brass suspension. The paper diffuses the light into a soft, even glow that flatters faces and food alike. Available in three diameters.",
+      "ro": "Un glob din hârtie de orez plisată manual, pe o suspensie subțire din alamă periată. Hârtia difuzează lumina într-o strălucire moale și uniformă, la fel de blândă cu oamenii și cu mâncarea. Disponibil în trei diametre."
     },
     "dimensions": { "en": "Ø 55 × H 46 cm · cable 200 cm", "ro": "Ø 55 × Î 46 cm · cablu 200 cm" },
     "materials": { "en": "Rice paper, brushed brass", "ro": "Hârtie de orez, alamă periată" },
     "showroom": {
-      "name": "Placeholder Gallery Milano",
-      "address": { "en": "Via Esempio 5, Milan, Italy", "ro": "Via Esempio 5, Milano, Italia" },
+      "name": "Studio Carta Brera",
+      "address": { "en": "Via Solferino 21, Milan, Italy", "ro": "Via Solferino 21, Milano, Italia" },
       "hours": { "en": "Tue–Sat 10:00–19:00", "ro": "Mar–Sâm 10:00–19:00" }
     },
     "url": "https://example.com/luna-pendant",
     "photos": [
       { "src": "assets/pictures/project-pietra-viva.webp", "focus": "50% 38%", "zoom": 1.8, "temporary": true, "alt": { "en": "Paper globe pendant over a round dining table", "ro": "Pendul sferic din hârtie deasupra unei mese rotunde" } },
-      { "src": "assets/pictures/project-materia-calda.webp", "focus": "4% 46%", "zoom": 1.8, "temporary": true, "alt": { "en": "Paper pendant glowing beside an open shelving divider", "ro": "Pendul din hârtie aprins lângă un separator cu rafturi" } },
-      { "src": "", "alt": { "en": "Detail of the pleated paper", "ro": "Detaliu al hârtiei plisate" } }
+      { "src": "assets/pictures/project-materia-calda.webp", "focus": "4% 46%", "zoom": 1.8, "temporary": true, "alt": { "en": "Paper pendant glowing beside an open shelving divider", "ro": "Pendul din hârtie aprins lângă un separator cu rafturi" } }
     ]
   },
   {
     "slug": "travertino-fluted-panel",
     "order": 3,
     "name": { "en": "Travertino Fluted Panel", "ro": "Panoul canelat Travertino" },
-    "brand": "Placeholder Pietra",
+    "brand": "Cava Lessinia",
     "city": { "en": "Verona", "ro": "Verona" },
     "country": { "en": "Italy", "ro": "Italia" },
     "category": "materials",
@@ -76,18 +75,18 @@
     "collections": ["from-milan"],
     "price": { "type": "request" },
     "why": {
-      "en": "Placeholder: in low light the flutes draw shadows like pencil lines; it is the most quiet drama a wall can have.",
-      "ro": "Text de test: în lumină joasă, canelurile desenează umbre ca niște linii de creion; este cea mai liniștită dramă pe care o poate avea un perete."
+      "en": "In low light the flutes draw shadows like pencil lines; it is the quietest drama a wall can have.",
+      "ro": "În lumină joasă, canelurile desenează umbre ca niște linii de creion; este cea mai liniștită dramă pe care o poate avea un perete."
     },
     "description": {
-      "en": "Placeholder description. Unfilled travertine cut into deep vertical flutes, supplied as interlocking panels for walls and kitchen islands.",
-      "ro": "Descriere de test. Travertin nechituit, tăiat în caneluri verticale adânci, livrat în panouri îmbinabile pentru pereți și insule de bucătărie."
+      "en": "Unfilled Roman travertine cut into deep vertical flutes, supplied as interlocking panels for feature walls, fireplaces and kitchen islands. Each batch is selected at the quarry for an even, warm tone.",
+      "ro": "Travertin roman nechituit, tăiat în caneluri verticale adânci, livrat în panouri îmbinabile pentru pereți de accent, șeminee și insule de bucătărie. Fiecare lot este selectat direct din carieră pentru o nuanță caldă și uniformă."
     },
     "dimensions": { "en": "Panel 60 × 120 cm · 3 cm thick", "ro": "Panou 60 × 120 cm · grosime 3 cm" },
     "materials": { "en": "Unfilled Roman travertine, honed finish", "ro": "Travertin roman nechituit, finisaj șlefuit mat" },
     "showroom": {
-      "name": "Placeholder Stone Gallery",
-      "address": { "en": "Corso Esempio 22, Milan, Italy", "ro": "Corso Esempio 22, Milano, Italia" },
+      "name": "Cava Lessinia Milano",
+      "address": { "en": "Corso di Porta Romana 61, Milan, Italy", "ro": "Corso di Porta Romana 61, Milano, Italia" },
       "hours": { "en": "Mon–Fri 9:00–18:00", "ro": "Lun–Vin 9:00–18:00" }
     },
     "url": "https://example.com/travertino-panel",
@@ -100,7 +99,7 @@
     "slug": "terra-velvet-sectional",
     "order": 4,
     "name": { "en": "Terra Velvet Sectional", "ro": "Canapeaua modulară Terra" },
-    "brand": "Placeholder Casa",
+    "brand": "Casa Lent",
     "city": { "en": "Cluj-Napoca", "ro": "Cluj-Napoca" },
     "country": { "en": "Romania", "ro": "România" },
     "category": "furniture",
@@ -108,31 +107,31 @@
     "collections": ["made-in-romania"],
     "price": { "type": "from", "amount": "€5,200" },
     "why": {
-      "en": "Placeholder: rust velvet on oak floors, the colour of late afternoon, and deep enough to disappear into with a book.",
-      "ro": "Text de test: catifea ruginie pe parchet de stejar, culoarea după-amiezii târzii, și suficient de adâncă cât să dispari în ea cu o carte."
+      "en": "Rust velvet on oak floors, the colour of late afternoon, and deep enough to disappear into with a book.",
+      "ro": "Catifea ruginie pe parchet de stejar, culoarea după-amiezii târzii, și suficient de adâncă cât să dispari în ea cu o carte."
     },
     "description": {
-      "en": "Placeholder description. A modular low sectional in cotton velvet. Modules can be combined into straight, corner or island layouts.",
-      "ro": "Descriere de test. O canapea modulară joasă, din catifea de bumbac. Modulele se pot combina în configurații drepte, de colț sau insulă."
+      "en": "A modular low sectional in heavy cotton velvet. Modules combine into straight, corner or island layouts, and the covers come off for cleaning. Upholstered by hand in Cluj-Napoca.",
+      "ro": "O canapea modulară joasă, din catifea grea de bumbac. Modulele se combină în configurații drepte, de colț sau insulă, iar husele se pot scoate pentru curățare. Tapițată manual în Cluj-Napoca."
     },
     "dimensions": { "en": "Corner layout W 320 × D 220 × H 68 cm", "ro": "Configurație de colț L 320 × A 220 × Î 68 cm" },
     "materials": { "en": "Cotton velvet, solid pine frame, high-resilience foam", "ro": "Catifea de bumbac, structură din pin masiv, burete de înaltă reziliență" },
     "showroom": {
-      "name": "Placeholder Atelier Cluj",
-      "address": { "en": "Str. Exemplu 3, Cluj-Napoca, Romania", "ro": "Str. Exemplu 3, Cluj-Napoca, România" },
+      "name": "Casa Lent Cluj",
+      "address": { "en": "Str. Horea 22, Cluj-Napoca, Romania", "ro": "Str. Horea 22, Cluj-Napoca, România" },
       "hours": { "en": "Mon–Sat 10:00–18:00", "ro": "Lun–Sâm 10:00–18:00" }
     },
     "url": "https://example.com/terra-sectional",
     "photos": [
       { "src": "assets/pictures/project-terra-concept.webp", "focus": "40% 72%", "zoom": 1.4, "temporary": true, "alt": { "en": "Rust velvet sectional on a woven rug", "ro": "Canapea modulară din catifea ruginie pe un covor țesut" } },
-      { "src": "", "alt": { "en": "Velvet texture detail", "ro": "Detaliu al texturii de catifea" } }
+      { "src": "assets/pictures/project-cucina-aperta.webp", "focus": "75% 78%", "zoom": 1.5, "temporary": true, "alt": { "en": "Rust velvet sectional facing an open kitchen", "ro": "Canapea modulară ruginie cu fața spre o bucătărie deschisă" } }
     ]
   },
   {
     "slug": "linea-shelving-divider",
     "order": 5,
     "name": { "en": "Linea Shelving Divider", "ro": "Separatorul Linea" },
-    "brand": "Placeholder Metal Works",
+    "brand": "Fier & Fum",
     "city": { "en": "Timișoara", "ro": "Timișoara" },
     "country": { "en": "Romania", "ro": "România" },
     "category": "furniture",
@@ -140,18 +139,18 @@
     "collections": ["made-in-romania"],
     "price": { "type": "from", "amount": "€2,900" },
     "why": {
-      "en": "Placeholder: it divides a room without closing it, so the light keeps travelling and the books become architecture.",
-      "ro": "Text de test: împarte camera fără să o închidă, așa că lumina circulă în continuare, iar cărțile devin arhitectură."
+      "en": "It divides a room without closing it, so the light keeps travelling and the books become architecture.",
+      "ro": "Împarte camera fără să o închidă, așa că lumina circulă în continuare, iar cărțile devin arhitectură."
     },
     "description": {
-      "en": "Placeholder description. A floor-to-ceiling divider of thin blackened-steel rods with smoked-glass shelves, made to measure for each room.",
-      "ro": "Descriere de test. Un separator din tije subțiri de oțel brunat, de la podea la tavan, cu polițe din sticlă fumurie, realizat pe măsură pentru fiecare cameră."
+      "en": "A floor-to-ceiling divider of thin blackened-steel rods with smoked-glass shelves, made to measure for each room and fixed between floor and ceiling without visible brackets.",
+      "ro": "Un separator din tije subțiri de oțel brunat, de la podea la tavan, cu polițe din sticlă fumurie, realizat pe măsură pentru fiecare cameră și fixat între podea și tavan fără console vizibile."
     },
     "dimensions": { "en": "Made to measure · up to H 300 cm", "ro": "La comandă · până la Î 300 cm" },
     "materials": { "en": "Blackened steel, smoked tempered glass", "ro": "Oțel brunat, sticlă securizată fumurie" },
     "showroom": {
-      "name": "Placeholder Design Store",
-      "address": { "en": "Bd. Exemplu 8, Timișoara, Romania", "ro": "Bd. Exemplu 8, Timișoara, România" },
+      "name": "Fier & Fum Atelier",
+      "address": { "en": "Str. Văcărescu 9, Timișoara, Romania", "ro": "Str. Văcărescu 9, Timișoara, România" },
       "hours": { "en": "Mon–Fri 10:00–18:00", "ro": "Lun–Vin 10:00–18:00" }
     },
     "url": "https://example.com/linea-divider",
@@ -164,7 +163,7 @@
     "slug": "notte-glass-side-table",
     "order": 6,
     "name": { "en": "Notte Glass Side Table", "ro": "Măsuța Notte" },
-    "brand": "Placeholder Vetro",
+    "brand": "Vetreria Laguna",
     "city": { "en": "Venice", "ro": "Veneția" },
     "country": { "en": "Italy", "ro": "Italia" },
     "category": "furniture",
@@ -172,24 +171,504 @@
     "collections": ["month", "from-milan"],
     "price": { "type": "from", "amount": "€780" },
     "why": {
-      "en": "Placeholder: a small block of amber light next to the bed; it makes a bedside feel like a still life.",
-      "ro": "Text de test: un mic bloc de lumină chihlimbarie lângă pat; face din noptieră o natură statică."
+      "en": "A small block of amber light next to the bed; it makes a bedside feel like a still life.",
+      "ro": "Un mic bloc de lumină chihlimbarie lângă pat; face din noptieră o natură statică."
     },
     "description": {
-      "en": "Placeholder description. A cylindrical side table in hand-cast tinted glass, each piece slightly different in tone and thickness.",
-      "ro": "Descriere de test. O măsuță cilindrică din sticlă colorată turnată manual, fiecare piesă ușor diferită ca nuanță și grosime."
+      "en": "A cylindrical side table in hand-cast tinted glass. Every piece is slightly different in tone and thickness, which is exactly the point. Also made in smoke grey and sea green.",
+      "ro": "O măsuță cilindrică din sticlă colorată turnată manual. Fiecare piesă e ușor diferită ca nuanță și grosime, și tocmai asta e ideea. Disponibilă și în gri fumuriu și verde marin."
     },
     "dimensions": { "en": "Ø 40 × H 50 cm", "ro": "Ø 40 × Î 50 cm" },
     "materials": { "en": "Hand-cast amber glass", "ro": "Sticlă chihlimbarie turnată manual" },
     "showroom": {
-      "name": "Placeholder Vetro Showroom",
-      "address": { "en": "Via Esempio 14, Milan, Italy", "ro": "Via Esempio 14, Milano, Italia" },
+      "name": "Vetreria Laguna Milano",
+      "address": { "en": "Via Tortona 31, Milan, Italy", "ro": "Via Tortona 31, Milano, Italia" },
       "hours": { "en": "Tue–Sat 11:00–19:00", "ro": "Mar–Sâm 11:00–19:00" }
     },
     "url": "https://example.com/notte-side-table",
     "photos": [
       { "src": "assets/pictures/project-notte-serena.webp", "focus": "60% 85%", "zoom": 1.7, "temporary": true, "alt": { "en": "Amber glass side table beside an upholstered bed", "ro": "Măsuță din sticlă chihlimbarie lângă un pat tapițat" } },
-      { "src": "", "alt": { "en": "Glass side table, studio shot", "ro": "Măsuța din sticlă, fotografie de studio" } }
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "58% 72%", "zoom": 1.3, "temporary": true, "alt": { "en": "Amber glass side table with a small lamp, beside a burl wood panel", "ro": "Măsuța din sticlă chihlimbarie cu o lampă mică, lângă un panou din lemn de rădăcină" } }
+    ]
+  },
+  {
+    "slug": "ora-woven-bed",
+    "order": 7,
+    "name": { "en": "Ora Woven Bed", "ro": "Patul Ora" },
+    "brand": "Lână & Lemn",
+    "city": { "en": "Brașov", "ro": "Brașov" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "furniture",
+    "subcategory": "beds",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€2,650" },
+    "why": {
+      "en": "A headboard you want to lean against, not just look at. The woven fabric makes the whole bedroom sound quieter.",
+      "ro": "O tăblie de care vrei să te sprijini, nu doar să o privești. Țesătura face ca tot dormitorul să sune mai liniștit."
+    },
+    "description": {
+      "en": "A low platform bed with a wide headboard upholstered in a hand-loomed wool and linen weave. Solid oak base, slatted support and a mattress sized to sit flush with the frame.",
+      "ro": "Un pat jos, pe platformă, cu tăblie lată tapițată cu o țesătură din lână și in lucrată la război. Bază din stejar masiv, somieră cu șipci și saltea dimensionată să fie la nivel cu cadrul."
+    },
+    "dimensions": { "en": "For 160 × 200 cm mattress · W 196 × L 216 × H 100 cm", "ro": "Pentru saltea 160 × 200 cm · L 196 × l 216 × Î 100 cm" },
+    "materials": { "en": "Hand-loomed wool and linen, solid oak", "ro": "Lână și in țesute la război, stejar masiv" },
+    "showroom": {
+      "name": "Lână & Lemn Atelier",
+      "address": { "en": "Str. Mureșenilor 5, Brașov, Romania", "ro": "Str. Mureșenilor 5, Brașov, România" },
+      "hours": { "en": "Mon–Fri 10:00–18:00 · Sat by appointment", "ro": "Lun–Vin 10:00–18:00 · Sâm cu programare" }
+    },
+    "url": "https://example.com/ora-bed",
+    "photos": [
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "28% 66%", "zoom": 1.35, "temporary": true, "alt": { "en": "Low bed with a woven upholstered headboard and layered bedding", "ro": "Pat jos cu tăblie tapițată cu țesătură și lenjerie stratificată" } },
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "22% 56%", "zoom": 2.2, "temporary": true, "alt": { "en": "Detail of the woven headboard fabric", "ro": "Detaliu al țesăturii de pe tăblie" } }
+    ]
+  },
+  {
+    "slug": "filo-wall-light",
+    "order": 8,
+    "name": { "en": "Filo Wall Light", "ro": "Aplica Filo" },
+    "brand": "Luce Sottile",
+    "city": { "en": "Milan", "ro": "Milano" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "lighting",
+    "subcategory": "wall-lights",
+    "collections": ["from-milan"],
+    "price": { "type": "from", "amount": "€390" },
+    "why": {
+      "en": "A single line of light that draws the architecture instead of decorating it. I use it where a lamp would be one object too many.",
+      "ro": "O singură linie de lumină care desenează arhitectura în loc să o decoreze. O folosesc acolo unde o lampă ar fi un obiect în plus."
+    },
+    "description": {
+      "en": "A recessed linear LED profile with an opal diffuser, set flush into plaster or joinery. Warm 2700 K light, dimmable, in lengths from 60 to 240 cm.",
+      "ro": "Un profil LED liniar încastrat, cu difuzor opal, montat la nivel cu tencuiala sau mobilierul. Lumină caldă de 2700 K, dimabilă, în lungimi de la 60 la 240 cm."
+    },
+    "dimensions": { "en": "W 2 cm · lengths 60–240 cm · recess depth 3.5 cm", "ro": "L 2 cm · lungimi 60–240 cm · adâncime de încastrare 3,5 cm" },
+    "materials": { "en": "Extruded aluminium, opal polycarbonate diffuser", "ro": "Aluminiu extrudat, difuzor opal din policarbonat" },
+    "showroom": {
+      "name": "Luce Sottile Space",
+      "address": { "en": "Via Pastrengo 14, Milan, Italy", "ro": "Via Pastrengo 14, Milano, Italia" },
+      "hours": { "en": "Mon–Fri 9:30–18:30", "ro": "Lun–Vin 9:30–18:30" }
+    },
+    "url": "https://example.com/filo-wall-light",
+    "photos": [
+      { "src": "assets/pictures/project-arco-intimo.webp", "focus": "87% 47%", "zoom": 2.4, "temporary": true, "alt": { "en": "Slim vertical lines of light set into the wall beside a doorway", "ro": "Linii verticale subțiri de lumină încastrate în perete, lângă o ușă" } },
+      { "src": "assets/pictures/project-arco-intimo.webp", "focus": "82% 52%", "zoom": 1.5, "temporary": true, "alt": { "en": "Linear wall lights framing the corridor behind a living room", "ro": "Aplice liniare care încadrează holul din spatele livingului" } }
+    ]
+  },
+  {
+    "slug": "fungo-table-lamp",
+    "order": 9,
+    "name": { "en": "Fungo Table Lamp", "ro": "Veioza Fungo" },
+    "brand": "Studio Fornace",
+    "city": { "en": "Faenza", "ro": "Faenza" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "lighting",
+    "subcategory": "table-lamps",
+    "collections": ["month", "from-milan"],
+    "price": { "type": "from", "amount": "€290" },
+    "why": {
+      "en": "One red object in a calm room is all it takes. This one also happens to give the softest reading light I know.",
+      "ro": "Un singur obiect roșu într-o cameră calmă e tot ce trebuie. Iar acesta dă, întâmplător, cea mai blândă lumină de citit pe care o știu."
+    },
+    "description": {
+      "en": "A small mushroom lamp in glazed ceramic, thrown and glazed by hand in Faenza. The shade sits low to keep the bulb out of sight. Also in sand, olive and ink blue.",
+      "ro": "O veioză mică în formă de ciupercă, din ceramică glazurată, modelată și glazurată manual în Faenza. Abajurul stă jos, ca becul să nu se vadă. Disponibilă și în nisip, oliv și albastru cerneală."
+    },
+    "dimensions": { "en": "Ø 22 × H 30 cm", "ro": "Ø 22 × Î 30 cm" },
+    "materials": { "en": "Glazed ceramic, textile cable", "ro": "Ceramică glazurată, cablu textil" },
+    "showroom": {
+      "name": "Studio Fornace Milano",
+      "address": { "en": "Via Vigevano 8, Milan, Italy", "ro": "Via Vigevano 8, Milano, Italia" },
+      "hours": { "en": "Wed–Sun 11:00–19:00", "ro": "Mie–Dum 11:00–19:00" }
+    },
+    "url": "https://example.com/fungo-lamp",
+    "photos": [
+      { "src": "assets/pictures/project-spazio-quieto.webp", "focus": "56% 52%", "zoom": 2.6, "temporary": true, "alt": { "en": "Red mushroom table lamp in a wall-unit niche", "ro": "Veioză roșie în formă de ciupercă într-o nișă a mobilierului" } },
+      { "src": "assets/pictures/project-spazio-quieto.webp", "focus": "52% 48%", "zoom": 1.5, "temporary": true, "alt": { "en": "Red table lamp in a pale living-room wall unit", "ro": "Veioză roșie într-un mobilier de living deschis la culoare" } }
+    ]
+  },
+  {
+    "slug": "muschi-cordless-lamp",
+    "order": 10,
+    "name": { "en": "Mușchi Cordless Lamp", "ro": "Lampa portabilă Mușchi" },
+    "brand": "Atelier Lumen",
+    "city": { "en": "Cluj-Napoca", "ro": "Cluj-Napoca" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "lighting",
+    "subcategory": "table-lamps",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€180" },
+    "why": {
+      "en": "No cable, so it goes wherever the evening goes: bedside, dinner table, balcony. The moss green is the colour of a forest after rain.",
+      "ro": "Fără cablu, așa că merge oriunde merge seara: lângă pat, pe masă, pe balcon. Verdele mușchi e culoarea pădurii după ploaie."
+    },
+    "description": {
+      "en": "A compact rechargeable lamp with a domed shade, three dimming levels and up to 20 hours of light per charge. Powder-coated aluminium, designed and assembled in Cluj-Napoca.",
+      "ro": "O lampă compactă reîncărcabilă, cu abajur bombat, trei trepte de intensitate și până la 20 de ore de lumină la o încărcare. Aluminiu vopsit în câmp electrostatic, proiectată și asamblată în Cluj-Napoca."
+    },
+    "dimensions": { "en": "Ø 12 × H 26 cm", "ro": "Ø 12 × Î 26 cm" },
+    "materials": { "en": "Powder-coated aluminium, LED, USB-C charging", "ro": "Aluminiu vopsit în câmp electrostatic, LED, încărcare USB-C" },
+    "showroom": {
+      "name": "Atelier Lumen",
+      "address": { "en": "Str. Memorandumului 18, Cluj-Napoca, Romania", "ro": "Str. Memorandumului 18, Cluj-Napoca, România" },
+      "hours": { "en": "Tue–Sat 11:00–19:00", "ro": "Mar–Sâm 11:00–19:00" }
+    },
+    "url": "https://example.com/muschi-lamp",
+    "photos": [
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "60% 70%", "zoom": 2.4, "temporary": true, "alt": { "en": "Moss-green cordless lamp on an amber glass side table", "ro": "Lampă portabilă verde mușchi pe o măsuță din sticlă chihlimbarie" } },
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "62% 66%", "zoom": 1.6, "temporary": true, "alt": { "en": "Cordless lamp on the bedside, beside a burl wood panel", "ro": "Lampa portabilă lângă pat, în fața unui panou din lemn de rădăcină" } }
+    ]
+  },
+  {
+    "slug": "curva-floor-lamp",
+    "order": 11,
+    "name": { "en": "Curva Floor Lamp", "ro": "Lampadarul Curva" },
+    "brand": "Officina Luce",
+    "city": { "en": "Turin", "ro": "Torino" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "lighting",
+    "subcategory": "floor-lamps",
+    "collections": ["from-milan"],
+    "price": { "type": "from", "amount": "€1,150" },
+    "why": {
+      "en": "It reaches over the sofa like someone leaning in to listen. Light where you read, nothing on the ceiling.",
+      "ro": "Se apleacă peste canapea ca cineva care ascultă. Lumină acolo unde citești, nimic pe tavan."
+    },
+    "description": {
+      "en": "A slender arched floor lamp with a shallow white dish shade on a weighted base. The arm is a single bent steel tube, so the lamp looks drawn rather than built.",
+      "ro": "Un lampadar subțire, arcuit, cu abajur alb puțin adânc, pe o bază lestată. Brațul este un singur tub de oțel îndoit, așa că lampa pare desenată, nu construită."
+    },
+    "dimensions": { "en": "H 185 cm · reach 120 cm · shade Ø 38 cm", "ro": "Î 185 cm · deschidere 120 cm · abajur Ø 38 cm" },
+    "materials": { "en": "Powder-coated steel, spun aluminium shade, marble base", "ro": "Oțel vopsit în câmp electrostatic, abajur din aluminiu fasonat, bază din marmură" },
+    "showroom": {
+      "name": "Officina Luce Milano",
+      "address": { "en": "Via Savona 52, Milan, Italy", "ro": "Via Savona 52, Milano, Italia" },
+      "hours": { "en": "Mon–Fri 10:00–18:00", "ro": "Lun–Vin 10:00–18:00" }
+    },
+    "url": "https://example.com/curva-floor-lamp",
+    "photos": [
+      { "src": "assets/pictures/project-cielo-aperto.webp", "focus": "14% 46%", "zoom": 2.2, "temporary": true, "alt": { "en": "Arched floor lamp with a white dish shade beside a curved sofa", "ro": "Lampadar arcuit cu abajur alb lângă o canapea curbată" } },
+      { "src": "assets/pictures/project-cielo-aperto.webp", "focus": "20% 52%", "zoom": 1.4, "temporary": true, "alt": { "en": "Floor lamp arching over the end of a bouclé sofa", "ro": "Lampadar arcuit deasupra capătului unei canapele bouclé" } }
+    ]
+  },
+  {
+    "slug": "argilla-vase-set",
+    "order": 12,
+    "name": { "en": "Argilla Vase Set", "ro": "Setul de vaze Argilla" },
+    "brand": "Lut Studio",
+    "city": { "en": "Sibiu", "ro": "Sibiu" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "objects",
+    "subcategory": "vases",
+    "collections": ["month", "made-in-romania"],
+    "price": { "type": "from", "amount": "€140" },
+    "why": {
+      "en": "Three quiet shapes that make a shelf look finished. Unglazed outside, so they feel like stone in the hand.",
+      "ro": "Trei forme liniștite care fac un raft să pară terminat. Neglazurate la exterior, așa că se simt ca piatra în mână."
+    },
+    "description": {
+      "en": "A set of three wheel-thrown stoneware vases in warm grey, glazed inside so they hold water. Each set is made to order in a small studio outside Sibiu.",
+      "ro": "Un set de trei vaze din gresie ceramică lucrate la roată, în gri cald, glazurate la interior ca să țină apă. Fiecare set e realizat la comandă într-un mic atelier de lângă Sibiu."
+    },
+    "dimensions": { "en": "H 12, 18 and 26 cm", "ro": "Î 12, 18 și 26 cm" },
+    "materials": { "en": "Stoneware, matte exterior, glazed interior", "ro": "Gresie ceramică, exterior mat, interior glazurat" },
+    "showroom": {
+      "name": "Lut Studio",
+      "address": { "en": "Str. Cetății 11, Sibiu, Romania", "ro": "Str. Cetății 11, Sibiu, România" },
+      "hours": { "en": "Thu–Sun 10:00–17:00", "ro": "Joi–Dum 10:00–17:00" }
+    },
+    "url": "https://example.com/argilla-vases",
+    "photos": [
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "14% 22%", "zoom": 2.4, "temporary": true, "alt": { "en": "Stoneware vases on a lit oak shelf", "ro": "Vaze din gresie ceramică pe un raft din stejar iluminat" } },
+      { "src": "assets/pictures/project-spazio-quieto.webp", "focus": "8% 45%", "zoom": 2.2, "temporary": true, "alt": { "en": "Ceramic vases in an open shelving wall", "ro": "Vaze ceramice într-o bibliotecă deschisă" } }
+    ]
+  },
+  {
+    "slug": "cerc-stoneware-cups",
+    "order": 13,
+    "name": { "en": "Cerc Stoneware Cups", "ro": "Cănile Cerc" },
+    "brand": "Atelier Sare",
+    "city": { "en": "Bucharest", "ro": "București" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "objects",
+    "subcategory": "tableware",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€36" },
+    "why": {
+      "en": "The first cup I reach for in the morning. Heavy enough to warm your hands, small enough for a proper espresso.",
+      "ro": "Prima cană după care întind mâna dimineața. Destul de grea cât să-ți încălzească mâinile, destul de mică pentru un espresso adevărat."
+    },
+    "description": {
+      "en": "Hand-thrown stoneware cups and small serving vessels with a speckled ash glaze. Dishwasher safe. Sold individually or as a set of four.",
+      "ro": "Căni și mici vase de servire din gresie ceramică lucrate manual, cu glazură de cenușă cu pete fine. Pot fi spălate în mașina de vase. Se vând individual sau în set de patru."
+    },
+    "dimensions": { "en": "Cup Ø 8 × H 7 cm · 180 ml", "ro": "Cană Ø 8 × Î 7 cm · 180 ml" },
+    "materials": { "en": "Stoneware, ash glaze", "ro": "Gresie ceramică, glazură de cenușă" },
+    "showroom": {
+      "name": "Atelier Sare",
+      "address": { "en": "Str. Popa Nan 31, Bucharest, Romania", "ro": "Str. Popa Nan 31, București, România" },
+      "hours": { "en": "Tue–Sat 11:00–19:00", "ro": "Mar–Sâm 11:00–19:00" }
+    },
+    "url": "https://example.com/cerc-cups",
+    "photos": [
+      { "src": "assets/pictures/project-cucina-aperta.webp", "focus": "57% 70%", "zoom": 3, "temporary": true, "alt": { "en": "Stoneware cups and a small vessel on round side tables", "ro": "Căni din gresie ceramică și un vas mic pe măsuțe rotunde" } },
+      { "src": "assets/pictures/project-terra-concept.webp", "focus": "55% 70%", "zoom": 2.4, "temporary": true, "alt": { "en": "Cups and objects arranged on low round coffee tables", "ro": "Căni și obiecte așezate pe măsuțe rotunde joase" } }
+    ]
+  },
+  {
+    "slug": "blocco-sculpture",
+    "order": 14,
+    "name": { "en": "Blocco Sculpture", "ro": "Sculptura Blocco" },
+    "brand": "Galleria Forma",
+    "city": { "en": "Milan", "ro": "Milano" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "objects",
+    "subcategory": "art-sculpture",
+    "collections": ["from-milan"],
+    "price": { "type": "request" },
+    "why": {
+      "en": "A coffee table needs one thing with weight. This small cast block catches the light differently every hour.",
+      "ro": "O măsuță de cafea are nevoie de un singur obiect cu greutate. Acest mic bloc turnat prinde lumina altfel în fiecare oră."
+    },
+    "description": {
+      "en": "A small cast sculpture in patinated bronze, part of a limited series by a young Milanese sculptor. Each piece is numbered and signed underneath.",
+      "ro": "O sculptură mică turnată în bronz patinat, parte dintr-o serie limitată a unui tânăr sculptor milanez. Fiecare piesă este numerotată și semnată dedesubt."
+    },
+    "dimensions": { "en": "W 14 × D 10 × H 12 cm · 2.1 kg", "ro": "L 14 × A 10 × Î 12 cm · 2,1 kg" },
+    "materials": { "en": "Patinated cast bronze", "ro": "Bronz turnat, patinat" },
+    "showroom": {
+      "name": "Galleria Forma",
+      "address": { "en": "Via Ventura 6, Milan, Italy", "ro": "Via Ventura 6, Milano, Italia" },
+      "hours": { "en": "Tue–Sat 12:00–19:00", "ro": "Mar–Sâm 12:00–19:00" }
+    },
+    "url": "https://example.com/blocco-sculpture",
+    "photos": [
+      { "src": "assets/pictures/project-cielo-aperto.webp", "focus": "72% 69%", "zoom": 2.6, "temporary": true, "alt": { "en": "Small bronze-toned sculpture on a dark round coffee table", "ro": "Sculptură mică în ton de bronz pe o măsuță rotundă închisă la culoare" } },
+      { "src": "assets/pictures/project-arco-intimo.webp", "focus": "32% 74%", "zoom": 2.4, "temporary": true, "alt": { "en": "Sculptural object beside dried stems on a coffee table", "ro": "Obiect sculptural lângă tulpini uscate pe o măsuță de cafea" } }
+    ]
+  },
+  {
+    "slug": "nuvola-round-rug",
+    "order": 15,
+    "name": { "en": "Nuvola Round Rug", "ro": "Covorul rotund Nuvola" },
+    "brand": "Covoare Nord",
+    "city": { "en": "Suceava", "ro": "Suceava" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "objects",
+    "subcategory": "rugs",
+    "collections": ["month", "made-in-romania"],
+    "price": { "type": "from", "amount": "€1,250" },
+    "why": {
+      "en": "A round rug softens a room full of straight lines. This one is thick enough to sit on and pale enough to disappear.",
+      "ro": "Un covor rotund îmblânzește o cameră plină de linii drepte. Acesta e destul de gros cât să stai pe el și destul de deschis cât să dispară."
+    },
+    "description": {
+      "en": "A hand-tufted round rug in undyed New Zealand wool with a soft cut pile. Made to order in any diameter from 160 to 300 cm.",
+      "ro": "Un covor rotund lucrat manual prin tufting, din lână nevopsită din Noua Zeelandă, cu fir tăiat moale. Realizat la comandă în orice diametru între 160 și 300 cm."
+    },
+    "dimensions": { "en": "Ø 160–300 cm · pile 18 mm", "ro": "Ø 160–300 cm · fir 18 mm" },
+    "materials": { "en": "Undyed wool, cotton backing", "ro": "Lână nevopsită, suport din bumbac" },
+    "showroom": {
+      "name": "Covoare Nord",
+      "address": { "en": "Str. Ștefan cel Mare 40, Suceava, Romania", "ro": "Str. Ștefan cel Mare 40, Suceava, România" },
+      "hours": { "en": "Mon–Fri 9:00–17:00", "ro": "Lun–Vin 9:00–17:00" }
+    },
+    "url": "https://example.com/nuvola-rug",
+    "photos": [
+      { "src": "assets/pictures/project-spazio-quieto.webp", "focus": "60% 88%", "zoom": 1.5, "temporary": true, "alt": { "en": "Round cream wool rug under a bouclé armchair", "ro": "Covor rotund crem din lână sub un fotoliu bouclé" } },
+      { "src": "assets/pictures/project-arco-intimo.webp", "focus": "45% 88%", "zoom": 1.4, "temporary": true, "alt": { "en": "Round wool rug beneath a curved sofa and coffee table", "ro": "Covor rotund din lână sub o canapea curbată și o măsuță" } }
+    ]
+  },
+  {
+    "slug": "juta-flatweave-rug",
+    "order": 16,
+    "name": { "en": "Juta Flatweave Rug", "ro": "Covorul Juta" },
+    "brand": "Țesut",
+    "city": { "en": "Iași", "ro": "Iași" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "objects",
+    "subcategory": "rugs",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€690" },
+    "why": {
+      "en": "The rug I specify when a living room needs texture but not pattern. It ties warm woods and rust velvets together.",
+      "ro": "Covorul pe care îl aleg când un living are nevoie de textură, dar nu de model. Leagă lemnul cald de catifeaua ruginie."
+    },
+    "description": {
+      "en": "A dense flatweave in jute and wool, woven on traditional looms in Iași. Reversible, low enough for doors to pass over, and made in custom sizes.",
+      "ro": "Un covor țesut plat, dens, din iută și lână, lucrat la războaie tradiționale în Iași. Reversibil, suficient de jos cât să treacă ușile peste el și realizat la dimensiuni personalizate."
+    },
+    "dimensions": { "en": "Standard 200 × 300 cm · custom sizes", "ro": "Standard 200 × 300 cm · dimensiuni la comandă" },
+    "materials": { "en": "Jute and wool", "ro": "Iută și lână" },
+    "showroom": {
+      "name": "Țesut Studio",
+      "address": { "en": "Str. Lăpușneanu 12, Iași, Romania", "ro": "Str. Lăpușneanu 12, Iași, România" },
+      "hours": { "en": "Mon–Sat 10:00–18:00", "ro": "Lun–Sâm 10:00–18:00" }
+    },
+    "url": "https://example.com/juta-rug",
+    "photos": [
+      { "src": "assets/pictures/project-cucina-aperta.webp", "focus": "30% 85%", "zoom": 1.6, "temporary": true, "alt": { "en": "Natural flatweave rug under a rust sofa", "ro": "Covor natural țesut plat sub o canapea ruginie" } },
+      { "src": "assets/pictures/project-terra-concept.webp", "focus": "50% 88%", "zoom": 1.4, "temporary": true, "alt": { "en": "Textured natural rug in an open living room", "ro": "Covor natural texturat într-un living deschis" } }
+    ]
+  },
+  {
+    "slug": "velo-linen-sheer",
+    "order": 17,
+    "name": { "en": "Velo Linen Sheer", "ro": "Perdeaua Velo" },
+    "brand": "Lino Lago",
+    "city": { "en": "Como", "ro": "Como" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "materials",
+    "subcategory": "textiles",
+    "collections": ["from-milan"],
+    "price": { "type": "from", "amount": "€58 / m" },
+    "why": {
+      "en": "It turns harsh daylight into something you can live with all day. Floor to ceiling, always, so the windows look taller.",
+      "ro": "Transformă lumina dură a zilei în ceva cu care poți trăi toată ziua. Mereu de la tavan la podea, ca ferestrele să pară mai înalte."
+    },
+    "description": {
+      "en": "A fine, slightly slubbed linen voile woven in Como, 300 cm wide so most windows need no seams. Washable, with a weighted hem that keeps the folds straight.",
+      "ro": "Un voal fin din in, cu fir ușor neregulat, țesut în Como, cu lățime de 300 cm, așa că majoritatea ferestrelor nu au nevoie de cusături. Lavabil, cu tiv lestat care ține faldurile drepte."
+    },
+    "dimensions": { "en": "Width 300 cm · sold by the metre", "ro": "Lățime 300 cm · se vinde la metru" },
+    "materials": { "en": "100% linen voile", "ro": "Voal 100% in" },
+    "showroom": {
+      "name": "Lino Lago Showroom",
+      "address": { "en": "Via Manzoni 9, Milan, Italy", "ro": "Via Manzoni 9, Milano, Italia" },
+      "hours": { "en": "Mon–Fri 10:00–18:30", "ro": "Lun–Vin 10:00–18:30" }
+    },
+    "url": "https://example.com/velo-sheer",
+    "photos": [
+      { "src": "assets/pictures/project-cielo-aperto.webp", "focus": "5% 45%", "zoom": 2, "temporary": true, "alt": { "en": "Floor-length sheer curtain filtering daylight", "ro": "Perdea transparentă până la podea care filtrează lumina zilei" } },
+      { "src": "assets/pictures/project-forma-libera.webp", "focus": "80% 40%", "zoom": 1.4, "temporary": true, "alt": { "en": "Sheer curtains in a bedroom with a glass wardrobe", "ro": "Perdele transparente într-un dormitor cu dressing din sticlă" } }
+    ]
+  },
+  {
+    "slug": "lana-fringed-throw",
+    "order": 18,
+    "name": { "en": "Lana Fringed Throw", "ro": "Pledul Lana" },
+    "brand": "Lână & Lemn",
+    "city": { "en": "Brașov", "ro": "Brașov" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "materials",
+    "subcategory": "textiles",
+    "collections": ["month", "made-in-romania"],
+    "price": { "type": "from", "amount": "€210" },
+    "why": {
+      "en": "The last layer on a bed, and the one that makes it look slept in, in the best way.",
+      "ro": "Ultimul strat de pe pat, cel care îl face să pară dormit, în cel mai frumos sens."
+    },
+    "description": {
+      "en": "A generous throw in carded Carpathian wool with hand-knotted fringes, woven on a hand loom in Brașov. Each one takes a full day to finish.",
+      "ro": "Un pled generos din lână cardată din Carpați, cu franjuri înnodați manual, țesut la război în Brașov. Fiecare bucată cere o zi întreagă de lucru."
+    },
+    "dimensions": { "en": "140 × 220 cm", "ro": "140 × 220 cm" },
+    "materials": { "en": "Carded Carpathian wool", "ro": "Lână cardată din Carpați" },
+    "showroom": {
+      "name": "Lână & Lemn Atelier",
+      "address": { "en": "Str. Mureșenilor 5, Brașov, Romania", "ro": "Str. Mureșenilor 5, Brașov, România" },
+      "hours": { "en": "Mon–Fri 10:00–18:00 · Sat by appointment", "ro": "Lun–Vin 10:00–18:00 · Sâm cu programare" }
+    },
+    "url": "https://example.com/lana-throw",
+    "photos": [
+      { "src": "assets/pictures/project-forma-libera.webp", "focus": "38% 82%", "zoom": 1.8, "temporary": true, "alt": { "en": "Fringed wool throw folded across a bed", "ro": "Pled din lână cu franjuri împăturit pe pat" } },
+      { "src": "assets/pictures/project-forma-libera.webp", "focus": "30% 90%", "zoom": 2.4, "temporary": true, "alt": { "en": "Detail of the hand-knotted fringe", "ro": "Detaliu al franjurilor înnodate manual" } }
+    ]
+  },
+  {
+    "slug": "trama-grasscloth",
+    "order": 19,
+    "name": { "en": "Trama Grasscloth", "ro": "Tapetul Trama" },
+    "brand": "Carta Naturale",
+    "city": { "en": "Bergamo", "ro": "Bergamo" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "materials",
+    "subcategory": "wallpaper",
+    "collections": ["from-milan"],
+    "price": { "type": "from", "amount": "€95 / roll" },
+    "why": {
+      "en": "Texture you can see from across the room and feel up close. It warms a niche or a bedroom wall without adding a single colour.",
+      "ro": "O textură pe care o vezi din celălalt capăt al camerei și o simți de aproape. Încălzește o nișă sau un perete de dormitor fără să adauge nicio culoare."
+    },
+    "description": {
+      "en": "A natural-fibre wallcovering of woven sisal and paper yarn on a paper backing. Each roll varies slightly, so it is hung in sequence for a continuous weave.",
+      "ro": "Un tapet din fibre naturale, cu sisal și fir de hârtie țesute pe un suport de hârtie. Fiecare rolă variază ușor, așa că se montează în ordine pentru o țesătură continuă."
+    },
+    "dimensions": { "en": "Roll 91 cm × 7.3 m", "ro": "Rolă 91 cm × 7,3 m" },
+    "materials": { "en": "Sisal, paper yarn, paper backing", "ro": "Sisal, fir de hârtie, suport din hârtie" },
+    "showroom": {
+      "name": "Carta Naturale Milano",
+      "address": { "en": "Via Durini 17, Milan, Italy", "ro": "Via Durini 17, Milano, Italia" },
+      "hours": { "en": "Mon–Fri 9:30–18:00", "ro": "Lun–Vin 9:30–18:00" }
+    },
+    "url": "https://example.com/trama-grasscloth",
+    "photos": [
+      { "src": "assets/pictures/project-spazio-quieto.webp", "focus": "56% 38%", "zoom": 2.6, "temporary": true, "alt": { "en": "Woven natural-fibre panel above a living-room niche", "ro": "Panou țesut din fibre naturale deasupra unei nișe din living" } },
+      { "src": "assets/pictures/project-spazio-quieto.webp", "focus": "55% 45%", "zoom": 1.8, "temporary": true, "alt": { "en": "Woven panel framing a niche with a red lamp", "ro": "Panou țesut care încadrează o nișă cu o veioză roșie" } }
+    ]
+  },
+  {
+    "slug": "rovere-oak-slats",
+    "order": 20,
+    "name": { "en": "Rovere Oak Slats", "ro": "Lamelele Rovere" },
+    "brand": "Stejar Studio",
+    "city": { "en": "Oradea", "ro": "Oradea" },
+    "country": { "en": "Romania", "ro": "România" },
+    "category": "materials",
+    "subcategory": "wood",
+    "collections": ["made-in-romania"],
+    "price": { "type": "from", "amount": "€140 / m²" },
+    "why": {
+      "en": "Oak slats behind a TV make the screen disappear and the room sound better. I have not found a better-made system in Romania.",
+      "ro": "Lamelele de stejar din spatele televizorului fac ecranul să dispară și camera să sune mai bine. N-am găsit în România un sistem mai bine executat."
+    },
+    "description": {
+      "en": "Solid European oak slats mounted on acoustic felt panels, oiled by hand in a natural or smoked finish. Supplied in ready-to-fix panels with concealed fixings.",
+      "ro": "Lamele din stejar european masiv montate pe panouri din pâslă acustică, uleiate manual în finisaj natural sau afumat. Livrate în panouri gata de montaj, cu prinderi ascunse."
+    },
+    "dimensions": { "en": "Panel 60 × 240 cm · 2.1 cm thick", "ro": "Panou 60 × 240 cm · grosime 2,1 cm" },
+    "materials": { "en": "Solid oak, acoustic PET felt, natural oil", "ro": "Stejar masiv, pâslă acustică PET, ulei natural" },
+    "showroom": {
+      "name": "Stejar Studio",
+      "address": { "en": "Str. Republicii 27, Oradea, Romania", "ro": "Str. Republicii 27, Oradea, România" },
+      "hours": { "en": "Mon–Fri 9:00–17:00", "ro": "Lun–Vin 9:00–17:00" }
+    },
+    "url": "https://example.com/rovere-slats",
+    "photos": [
+      { "src": "assets/pictures/project-soggiorno-elegante.webp", "focus": "5% 45%", "zoom": 3, "temporary": true, "alt": { "en": "Vertical oak slat panelling on a living-room wall", "ro": "Placare verticală cu lamele de stejar pe un perete de living" } },
+      { "src": "assets/pictures/project-terra-concept.webp", "focus": "92% 55%", "zoom": 1.8, "temporary": true, "alt": { "en": "Oak wall panelling beside a corridor", "ro": "Placare din stejar lângă un hol" } }
+    ]
+  },
+  {
+    "slug": "radica-burl-veneer",
+    "order": 21,
+    "name": { "en": "Radica Burl Veneer", "ro": "Furnirul Radica" },
+    "brand": "Impiallacci Veneti",
+    "city": { "en": "Treviso", "ro": "Treviso" },
+    "country": { "en": "Italy", "ro": "Italia" },
+    "category": "materials",
+    "subcategory": "wood",
+    "collections": ["from-milan"],
+    "price": { "type": "request" },
+    "why": {
+      "en": "One burl panel in a wall of plain joinery is like a signature at the bottom of a letter.",
+      "ro": "Un singur panou din rădăcină într-un perete de mobilier simplu e ca o semnătură la finalul unei scrisori."
+    },
+    "description": {
+      "en": "Book-matched walnut burl veneer, selected sheet by sheet and pressed onto stable panels for doors, wall inlays and furniture fronts. Finished in a satin lacquer.",
+      "ro": "Furnir din rădăcină de nuc, așezat în oglindă, selectat foaie cu foaie și presat pe panouri stabile pentru uși, inserții de perete și fronturi de mobilier. Finisat cu lac satinat."
+    },
+    "dimensions": { "en": "Panels up to 120 × 280 cm", "ro": "Panouri de până la 120 × 280 cm" },
+    "materials": { "en": "Walnut burl veneer, MDF core, satin lacquer", "ro": "Furnir de rădăcină de nuc, miez MDF, lac satinat" },
+    "showroom": {
+      "name": "Impiallacci Veneti Milano",
+      "address": { "en": "Via Crema 18, Milan, Italy", "ro": "Via Crema 18, Milano, Italia" },
+      "hours": { "en": "Mon–Fri 9:00–18:00", "ro": "Lun–Vin 9:00–18:00" }
+    },
+    "url": "https://example.com/radica-veneer",
+    "photos": [
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "68% 70%", "zoom": 2.2, "temporary": true, "alt": { "en": "Burl wood veneer panel set into bedroom joinery", "ro": "Panou din furnir de rădăcină încastrat în mobilierul dormitorului" } },
+      { "src": "assets/pictures/project-notte-serena.webp", "focus": "66% 62%", "zoom": 1.5, "temporary": true, "alt": { "en": "Burl panel beside an amber glass side table", "ro": "Panou din rădăcină lângă o măsuță din sticlă chihlimbarie" } }
     ]
   }
 ]

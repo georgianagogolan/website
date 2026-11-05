@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Served for any missing URL, so links resolve from the site root. tools/build.mjs sets the real base path. -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0F0E">
+  <title>Page not found — Georgiana Gogolan</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/fonts.css?v=20261105b">
+  <link rel="stylesheet" href="css/style.css?v=20261105b">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="icon" sizes="any" href="favicon.ico">
+  <style>
+  .nf {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s5);
+    padding: var(--s8) var(--gutter);
+    text-align: center;
+  }
+  .nf-logo img { width: 40px; height: auto; }
+  .nf h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+  .nf p { color: var(--cream-mid); max-width: 34rem; }
+  .nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+  </style>
+</head>
+<body>
+  <main class="nf" id="main">
+    <a class="nf-logo" href="./" aria-label="Georgiana Gogolan — home">
+      <img src="assets/logo/logo-gg-monogram.webp" alt="" width="245" height="467">
+    </a>
+    <span class="eyebrow">404</span>
+    <h1>Page not found<span class="lime-dot">.</span></h1>
+    <p>The page you were looking for has moved or no longer exists.</p>
+    <p lang="ro">Pagina pe care o cauți a fost mutată sau nu mai există.</p>
+    <nav class="nf-links" aria-label="Helpful links">
+      <a class="btn btn--primary" href="./">Home</a>
+      <a class="btn btn--ghost" href="ro/" lang="ro">Acasă</a>
+      <a class="btn btn--ghost" href="designingladolcevita/">Designing La Dolce Vita</a>
+      <a class="btn btn--ghost" href="selection/">The Selection</a>
+    </nav>
+  </main>
+</body>
+</html>

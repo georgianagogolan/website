@@ -24,22 +24,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build The Selection
-        run: node tools/build-selection.mjs
+      - id: pages
+        uses: actions/configure-pages@v5
 
-      - name: Assemble site
-        run: |
-          rsync -a ./ _site/ \
-            --exclude '.git*' \
-            --exclude '.idea' \
-            --exclude '.DS_Store' \
-            --exclude '_site' \
-            --exclude 'tools' \
-            --exclude 'selection-data/section.json' \
-            --exclude 'selection-data/products.json' \
-            --exclude 'selection-data/.generated.json'
-
-      - uses: actions/configure-pages@v5
+      # Same script as a local build: node tools/build.mjs
+      - name: Build site
+        run: node tools/build.mjs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
