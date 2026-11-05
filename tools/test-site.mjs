@@ -154,6 +154,8 @@ await send('Page.enable');
 await send('Runtime.enable');
 await send('Network.enable');
 await send('Network.setCacheDisabled', { cacheDisabled: true });
+// Headless tabs are not focused, so focus/focusin events would never fire.
+await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 await send('Fetch.enable', { patterns: [{ urlPattern: '*formspree.io*' }] });
 
 /* ── Helpers ── */
@@ -277,11 +279,12 @@ await section('mega', async () => {
   const trig = await evaluate(`(() => { const a = document.querySelector('[aria-controls=nav-mega]'); if (!a) return null; const r = a.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
   check('mega', !!trig, 'Selection mega menu is built from menu.json');
   if (!trig) return;
-  await mouse(trig.x, trig.y);
+  // Hover only opens it when the runner reports (hover: hover), which headless Linux does not; keyboard focus always does.
+  await evaluate(`document.querySelector('[aria-controls=nav-mega]').focus()`);
   await waitFor(`!document.getElementById('nav-mega').hidden`);
   const m = await evaluate(`({ open: !document.getElementById('nav-mega').hidden, cols: document.querySelectorAll('.nav-mega-col').length,
     links: [...document.querySelectorAll('.nav-mega a')].map((a) => a.href) })`);
-  check('mega', m.open && m.cols > 0, 'hover opens the mega menu', m);
+  check('mega', m.open && m.cols > 0, 'keyboard focus opens the mega menu', { open: m.open, cols: m.cols });
   const st = await evaluate(`Promise.all(${JSON.stringify([...new Set(m.links)])}.map((u) => fetch(u).then((r) => [r.status, u])))`);
   const broken = st.filter((s) => s[0] !== 200);
   check('mega', !broken.length, `mega menu links (${st.length}) all resolve`, broken);
