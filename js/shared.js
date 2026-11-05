@@ -81,15 +81,58 @@ const GG = (function () {
     window.addEventListener('scroll', function () {
       nav.classList.toggle('scrolled', window.scrollY > 60);
       if (window.scrollY > 400) {
-        nav.classList.toggle('nav-hidden', window.scrollY > lastScroll);
+        const menuOpen = mm && mm.classList.contains('is-open');
+        nav.classList.toggle('nav-hidden', window.scrollY > lastScroll && !menuOpen &&
+          !nav.contains(document.activeElement) && !nav.classList.contains('mega-open'));
       } else {
         nav.classList.remove('nav-hidden');
       }
       lastScroll = window.scrollY;
     }, { passive: true });
+    nav.addEventListener('focusin', function () { nav.classList.remove('nav-hidden'); });
 
     // Hamburger / mobile menu
     if (hb && mm) {
+      const dialog = document.createElement('div');
+      dialog.className = 'mobile-menu-dialog';
+      nav.parentNode.insertBefore(dialog, nav);
+      dialog.appendChild(nav);
+      dialog.appendChild(mm);
+      const desktop = window.matchMedia('(min-width: 1201px)');
+      let background = [];
+
+      function isolateBackground() {
+        const roots = Array.from(document.body.children).filter(function (el) { return el !== dialog; })
+          .concat(Array.from(nav.children).filter(function (el) { return el !== hb; }));
+        background = roots.map(function (el) {
+          const focusables = (el.matches(FOCUSABLE) ? [el] : []).concat(Array.from(el.querySelectorAll(FOCUSABLE)));
+          const state = {
+            el: el, inert: el.hasAttribute('inert'), hidden: el.getAttribute('aria-hidden'),
+            pointerEvents: el.style.pointerEvents,
+            focusables: focusables.map(function (item) { return [item, item.getAttribute('tabindex')]; })
+          };
+          el.setAttribute('inert', '');
+          el.setAttribute('aria-hidden', 'true');
+          el.style.pointerEvents = 'none';
+          focusables.forEach(function (item) { item.setAttribute('tabindex', '-1'); });
+          return state;
+        });
+      }
+
+      function restoreBackground() {
+        background.forEach(function (state) {
+          if (!state.inert) state.el.removeAttribute('inert');
+          if (state.hidden === null) state.el.removeAttribute('aria-hidden');
+          else state.el.setAttribute('aria-hidden', state.hidden);
+          state.el.style.pointerEvents = state.pointerEvents;
+          state.focusables.forEach(function (item) {
+            if (item[1] === null) item[0].removeAttribute('tabindex');
+            else item[0].setAttribute('tabindex', item[1]);
+          });
+        });
+        background = [];
+      }
+
       // The hamburger turns into the close (×) button, so it stays in the focus loop.
       function getFocusable() {
         return [hb].concat(visible(mm.querySelectorAll(FOCUSABLE)));
@@ -98,6 +141,12 @@ const GG = (function () {
       function onMenuKey(e) { trapFocus(e, getFocusable()); }
 
       function openMenu() {
+        if (desktop.matches) return;
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+        dialog.setAttribute('aria-label', nav.getAttribute('aria-label'));
+        isolateBackground();
+        nav.classList.remove('nav-hidden');
         hb.classList.add('is-open');
         mm.classList.add('is-open');
         hb.setAttribute('aria-expanded', 'true');
@@ -107,12 +156,18 @@ const GG = (function () {
         var f = getFocusable();
         if (f.length > 1) f[1].focus();
       }
-      function closeMenu() {
+      function closeMenu(returnTarget) {
+        if (!mm.classList.contains('is-open')) return;
         hb.classList.remove('is-open');
         mm.classList.remove('is-open');
         hb.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('menu-open');
         document.removeEventListener('keydown', onMenuKey);
+        restoreBackground();
+        dialog.removeAttribute('role');
+        dialog.removeAttribute('aria-modal');
+        dialog.removeAttribute('aria-label');
+        (returnTarget || hb).focus({ preventScroll: true });
       }
 
       hb.addEventListener('click', function () {
@@ -121,14 +176,19 @@ const GG = (function () {
 
       // Close when a nav link is clicked
       mm.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', function () { closeMenu(); });
       });
+
+      function onDesktopChange(e) {
+        if (e.matches) closeMenu(nav.querySelector('.nav-logo'));
+      }
+      if (desktop.addEventListener) desktop.addEventListener('change', onDesktopChange);
+      else desktop.addListener(onDesktopChange);
 
       // ESC key closes the menu
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && mm.classList.contains('is-open')) {
           closeMenu();
-          hb.focus();
         }
       });
     }
@@ -423,7 +483,7 @@ const GG = (function () {
     const els = document.querySelectorAll('.rv');
     if (!els.length) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
       els.forEach(function (el) { el.classList.add('is-visible'); });
       return;
     }
@@ -437,7 +497,14 @@ const GG = (function () {
       });
     }, { threshold: threshold, rootMargin: '0px 0px -40px 0px' });
 
-    els.forEach(function (el) { observer.observe(el); });
+    try {
+      els.forEach(function (el) { observer.observe(el); });
+      document.documentElement.classList.add('reveal-ready');
+    } catch (err) {
+      observer.disconnect();
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      throw err;
+    }
   }
 
   /* ── Footer copyright year ── */

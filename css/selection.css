@@ -322,6 +322,32 @@ a.sel-mega__title:hover { color: var(--lime); }
 .sel-tile:hover .sel-tile__title { color: var(--lime); }
 .sel-tile__line { margin-top: .35rem; color: var(--ink-2); font-size: .98rem; }
 
+/* ═══════════ CATEGORY (title + type pills, products straight away) ═══════════ */
+.sel-head {
+  padding: clamp(2.25rem, 6vw, 4.5rem) var(--gutter) clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+.sel-head__title { font-size: clamp(2.4rem, 5vw, 4rem); }
+.sel-subnav { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.sel-subnav ul { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
+.sel-subnav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem;
+  border: 1px solid var(--line-strong); border-radius: 100px;
+  font-family: var(--sans); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink-2);
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.sel-subnav a:hover { border-color: var(--ink); color: var(--ink); }
+.sel-subnav a[aria-current] { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
+@media (max-width: 639px) {
+  .sel-subnav ul {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
+  }
+  .sel-subnav ul::-webkit-scrollbar { display: none; }
+  .sel-subnav li { flex: none; }
+}
+
 /* ── toolbar ── */
 .sel-shop { position: relative; }
 .sel-toolbar {

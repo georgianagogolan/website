@@ -33,6 +33,15 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
+      # A failing test stops the job, so nothing is deployed.
+      - name: Check links
+        run: node tools/test-links.mjs
+
+      - name: Test site in Chrome
+        run: node tools/test-site.mjs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

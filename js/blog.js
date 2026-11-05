@@ -19,6 +19,8 @@
     var btnLabel   = btn ? btn.textContent : '';
     var suc        = nlForm.querySelector('.form-success');
 
+    if (!emailInput || !cInput || !window.fetch || !window.FormData) return;
+
     if (cInput && cErr) {
       cInput.addEventListener('change', function () {
         if (cInput.checked) { cErr.classList.remove('is-visible'); }
@@ -82,6 +84,7 @@
           done();
         });
     });
+    nlForm.noValidate = true;
   }
 
   /* ── Init ── */

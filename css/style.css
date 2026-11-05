@@ -2135,13 +2135,12 @@ h1.hero-name {
 /* ═══════════════════════════════════════
    REVEAL ANIMATIONS
    ═══════════════════════════════════════ */
-/* Hidden only when scripts can reveal it; without JS everything stays visible. */
-@media (scripting: enabled) {
-  .rv {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
+.rv {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.reveal-ready .rv:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
 }
 .rv.is-visible { opacity: 1; transform: translateY(0); }
 .rv-d1 { transition-delay: 0.08s; }
@@ -2158,7 +2157,7 @@ h1.hero-name {
 .creator-label-link:hover { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv { opacity: 1; transform: none; transition: none; }
+  .rv, html.reveal-ready .rv:not(.is-visible) { opacity: 1; transform: none; transition: none; }
 }
 
 /* ═══════════════════════════════════════

@@ -120,6 +120,366 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://georgianagogolan.com/selection/furniture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/mobilier/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/furniture/sofas-armchairs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/sofas-armchairs/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/canapele-si-fotolii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/sofas-armchairs/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/mobilier/canapele-si-fotolii/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/sofas-armchairs/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/canapele-si-fotolii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/sofas-armchairs/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/furniture/tables/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/tables/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/mese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/tables/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/mobilier/mese/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/tables/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/mese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/tables/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/furniture/beds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/beds/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/paturi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/beds/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/mobilier/paturi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/beds/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/paturi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/beds/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/furniture/storage/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/storage/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/depozitare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/storage/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/mobilier/depozitare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/furniture/storage/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/mobilier/depozitare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/furniture/storage/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/lighting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/iluminat/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/lighting/pendants/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/pendants/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/pendule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/pendants/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/iluminat/pendule/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/pendants/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/pendule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/pendants/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/lighting/wall-lights/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/wall-lights/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/aplice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/wall-lights/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/iluminat/aplice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/wall-lights/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/aplice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/wall-lights/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/lighting/table-lamps/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/table-lamps/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/veioze/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/table-lamps/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/iluminat/veioze/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/table-lamps/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/veioze/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/table-lamps/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/lighting/floor-lamps/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/floor-lamps/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/lampadare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/floor-lamps/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/iluminat/lampadare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/lighting/floor-lamps/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/iluminat/lampadare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/lighting/floor-lamps/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/objects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/obiecte/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/objects/vases/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/vases/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/vaze/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/vases/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/obiecte/vaze/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/vases/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/vaze/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/vases/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/objects/tableware/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/tableware/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/vesela/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/tableware/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/obiecte/vesela/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/tableware/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/vesela/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/tableware/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/objects/art-sculpture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/art-sculpture/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/arta-si-sculptura/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/art-sculpture/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/obiecte/arta-si-sculptura/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/art-sculpture/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/arta-si-sculptura/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/art-sculpture/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/objects/rugs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/rugs/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/covoare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/rugs/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/obiecte/covoare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/objects/rugs/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/obiecte/covoare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/objects/rugs/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/materials/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/materiale/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/materials/textiles/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/textiles/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/textile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/textiles/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/materiale/textile/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/textiles/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/textile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/textiles/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/materials/wallpaper/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/wallpaper/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/tapet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/wallpaper/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/materiale/tapet/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/wallpaper/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/tapet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/wallpaper/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/materials/stone-cladding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/stone-cladding/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/piatra-si-placari/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/stone-cladding/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/materiale/piatra-si-placari/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/stone-cladding/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/piatra-si-placari/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/stone-cladding/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/selection/materials/wood/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/wood/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/lemn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/wood/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://georgianagogolan.com/ro/selectie/materiale/lemn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/materials/wood/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/materiale/lemn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/selection/materials/wood/"/>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://georgianagogolan.com/selection/bucla-sofa/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/selection/bucla-sofa/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/selectie/bucla-sofa/"/>

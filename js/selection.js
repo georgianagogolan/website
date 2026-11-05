@@ -121,6 +121,17 @@
     desktop.addEventListener('change', function (e) { if (e.matches) m.close(true); });
   }
 
+  function sizeGridImages(grid) {
+    var media = grid.querySelector('.sel-card:not([hidden]) .sel-card__media');
+    if (!media) return;
+    var width = Math.ceil(media.getBoundingClientRect().width);
+    if (width <= 0) return;
+    var sizes = width + 'px';
+    grid.querySelectorAll('.sel-card__media img[srcset]').forEach(function (img) {
+      if (img.sizes !== sizes) img.sizes = sizes;
+    });
+  }
+
   function initShop() {
     var shop = d.getElementById('sel-shop');
     if (!shop) return;
@@ -209,6 +220,7 @@
         });
       }
       if (updateUrl) syncUrl();
+      sizeGridImages(grid);
     }
 
     function set(group, value) {
@@ -222,17 +234,20 @@
     });
 
     var scrim = shop.querySelector('.sel-scrim');
-    modal(sheet, toggle, [sheet.querySelector('.sel-filters__close'), showBtn, scrim], scrim);
-    shop.querySelector('.sel-filters__clear').addEventListener('click', function () {
-      KEYS.forEach(function (k) { state[k] = ''; });
-      render(true);
-    });
+    if (sheet && toggle) {
+      modal(sheet, toggle, [sheet.querySelector('.sel-filters__close'), showBtn, scrim], scrim);
+      shop.querySelector('.sel-filters__clear').addEventListener('click', function () {
+        KEYS.forEach(function (k) { state[k] = ''; });
+        render(true);
+      });
+    }
 
     var colBtns = Array.prototype.slice.call(shop.querySelectorAll('.sel-colbtn'));
     colBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         var scope = b.dataset.scope;
         grid.style.setProperty('--cols-' + scope, b.dataset.cols);
+        sizeGridImages(grid);
         colBtns.forEach(function (o) {
           if (o.dataset.scope === scope) o.setAttribute('aria-pressed', String(o === b));
         });
@@ -240,6 +255,23 @@
     });
 
     render(false);
+  }
+
+  function initGridImages() {
+    var grids = d.querySelectorAll('.sel-grid');
+    if (!grids.length) return;
+    var observer = window.ResizeObserver ? new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) { sizeGridImages(entry.target); });
+    }) : null;
+    grids.forEach(function (grid) {
+      sizeGridImages(grid);
+      if (observer) observer.observe(grid);
+    });
+    if (!observer) {
+      window.addEventListener('resize', function () {
+        grids.forEach(sizeGridImages);
+      }, { passive: true });
+    }
   }
 
   function initGallery() {
@@ -301,6 +333,7 @@
     initMega();
     initDrawer();
     initShop();
+    initGridImages();
     initGallery();
     d.addEventListener('click', track);
     d.addEventListener('auxclick', track);

@@ -65,9 +65,16 @@ function base(lang) {
 }
 const productPath = (p, lang) => base(lang) + p.slug + '/';
 const collectionPath = (c, lang) => base(lang) + cfg.collectionsSlug[lang] + '/' + c.slug[lang] + '/';
-function filterPath(lang, params) {
-  const qs = new URLSearchParams(params).toString();
-  return base(lang) + (qs ? '?' + qs : '');
+const categoryPath = (c, lang) => base(lang) + catSlug(c, lang) + '/';
+const subPath = (c, s, lang) => categoryPath(c, lang) + catSlug(s, lang) + '/';
+
+function slugify(s) {
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+// Category URLs come from the translated name unless section.json sets "slug": { "en", "ro" }.
+function catSlug(c, lang) {
+  return c.slug?.[lang] || slugify(c.name?.[lang] || '');
 }
 function otherLang(lang) {
   return lang === 'en' ? 'ro' : 'en';
@@ -172,6 +179,22 @@ function validate() {
     if (ph.focus) req(FOCUS.test(ph.focus), `${where}: "focus" must look like "50% 60%".`);
     if (ph.zoom != null) req(Number(ph.zoom) >= 1 && Number(ph.zoom) <= 3, `${where}: "zoom" must be a number between 1 and 3.`);
   };
+  const productSlugs = new Set(products.map((p) => p.slug));
+  LANGS.forEach((l) => {
+    const used = new Set([cfg.collectionsSlug?.[l]]);
+    (cfg.categories || []).forEach((c) => {
+      const s = catSlug(c, l);
+      req(s && !used.has(s) && !productSlugs.has(s), `section.json category ${c.id}: its ${l} URL "${s}" is empty or already used. Add "slug": { "en": "...", "ro": "..." }.`);
+      used.add(s);
+      const subs = new Set();
+      (c.subcategories || []).forEach((sub) => {
+        const ss = catSlug(sub, l);
+        req(ss && !subs.has(ss), `section.json subcategory ${c.id}/${sub.id}: its ${l} URL "${ss}" is empty or already used. Add "slug": { "en": "...", "ro": "..." }.`);
+        subs.add(ss);
+      });
+    });
+  });
+
   checkPhoto(cfg.heroImage, 'section.json heroImage');
   (cfg.categories || []).forEach((c) => checkPhoto(c.image, `section.json category ${c.id}`));
   (cfg.collections || []).forEach((c) => checkPhoto(c.image, `section.json collection ${c.id}`));
@@ -286,12 +309,12 @@ ${drawer(lang, paths, other)}`;
 function mega(lang) {
   const u = ui(lang);
   const cols = NAV.categories.map((c) => {
-    const href = filterPath(lang, { cat: c.id });
+    const href = categoryPath(c, lang);
     return `
       <div class="sel-mega__col">
         <a class="sel-mega__media" href="${href}" tabindex="-1" aria-hidden="true">${media({ ...c.image }, lang, { sizes: '20vw', decorative: true })}</a>
         <a class="sel-mega__title" href="${href}">${esc(t(c.name, lang))}</a>
-        <ul>${c.subcategories.map((s) => `<li><a href="${filterPath(lang, { cat: c.id, sub: s.id })}">${esc(t(s.name, lang))}</a></li>`).join('')}</ul>
+        <ul>${c.subcategories.map((s) => `<li><a href="${subPath(c, s, lang)}">${esc(t(s.name, lang))}</a></li>`).join('')}</ul>
       </div>`;
   }).join('');
   return `
@@ -317,8 +340,8 @@ function drawer(lang, paths) {
         <details class="sel-drawer__sub">
           <summary>${esc(t(c.name, lang))}</summary>
           <ul>
-            <li><a href="${filterPath(lang, { cat: c.id })}">${esc(u.viewCategory)}</a></li>
-            ${c.subcategories.map((s) => `<li><a href="${filterPath(lang, { cat: c.id, sub: s.id })}">${esc(t(s.name, lang))}</a></li>`).join('')}
+            <li><a href="${categoryPath(c, lang)}">${esc(u.viewCategory)}</a></li>
+            ${c.subcategories.map((s) => `<li><a href="${subPath(c, s, lang)}">${esc(t(s.name, lang))}</a></li>`).join('')}
           </ul>
         </details>`).join('');
   return `
@@ -363,7 +386,7 @@ function footer(lang, paths) {
       <p class="sel-label">${esc(t(cfg.name, lang))}</p>
       <ul>
         <li><a href="${base(lang)}">${esc(u.allPieces)}</a></li>
-        ${NAV.categories.map((c) => `<li><a href="${filterPath(lang, { cat: c.id })}">${esc(t(c.name, lang))}</a></li>`).join('')}
+        ${NAV.categories.map((c) => `<li><a href="${categoryPath(c, lang)}">${esc(t(c.name, lang))}</a></li>`).join('')}
       </ul>
     </div>
     <div>
@@ -426,9 +449,12 @@ function card(p, lang, { eager = false } = {}) {
       </li>`;
 }
 
-function filterSheet(lang, { showCollections, list }) {
+function filterSheet(lang, { showCategories, showCollections, list }) {
   const u = ui(lang);
   const av = available(list);
+  showCategories = showCategories && av.categories.length > 0;
+  showCollections = showCollections && av.collections.length > 0;
+  if (!showCategories && !showCollections) return '';
   const opt = (group, value, label, parent) =>
     `<button class="sel-opt" type="button" data-group="${group}" data-value="${esc(value)}"${parent ? ` data-parent="${esc(parent)}" hidden` : ''} aria-pressed="${value === '' ? 'true' : 'false'}">${esc(label)}</button>`;
   return `
@@ -438,7 +464,7 @@ function filterSheet(lang, { showCollections, list }) {
       <h2 class="sel-label" id="sel-filters-title">${esc(u.filters)}</h2>
       <button class="sel-filters__close" type="button" aria-label="${esc(u.close)}"><span aria-hidden="true">×</span></button>
     </div>
-    <div class="sel-filters__body">
+    <div class="sel-filters__body">${showCategories ? `
       <fieldset class="sel-fgroup" data-group="cat">
         <legend class="sel-label">${esc(u.category)}</legend>
         <div class="sel-opts">
@@ -452,7 +478,7 @@ function filterSheet(lang, { showCollections, list }) {
           ${opt('sub', '', u.all)}
           ${av.categories.flatMap((c) => c.subcategories.map((s) => opt('sub', s.id, t(s.name, lang), c.id))).join('\n          ')}
         </div>
-      </fieldset>
+      </fieldset>` : ''}
       ${showCollections ? `
       <fieldset class="sel-fgroup" data-group="col">
         <legend class="sel-label">${esc(u.collection)}</legend>
@@ -469,18 +495,19 @@ function filterSheet(lang, { showCollections, list }) {
   </div>`;
 }
 
-function shop(lang, list, { showCollections = true, heading }) {
+function shop(lang, list, { showCategories = true, showCollections = true, heading }) {
   const u = ui(lang);
   const colBtn = (scope, n, pressed) =>
     `<button class="sel-colbtn" type="button" data-scope="${scope}" data-cols="${n}" aria-pressed="${pressed}">${n}</button>`;
+  const sheet = filterSheet(lang, { showCategories, showCollections, list });
   return `
 <section class="sel-shop" id="sel-shop" aria-labelledby="sel-shop-title">
   <h2 class="sel-sr" id="sel-shop-title">${esc(heading)}</h2>
-  <div class="sel-toolbar">
+  <div class="sel-toolbar">${sheet ? `
     <button class="sel-toolbar__filter" type="button" aria-expanded="false" aria-controls="sel-filters">
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 5h10M15 5h3M2 15h3M8 15h10" /><circle cx="13.5" cy="5" r="1.6" /><circle cx="6.5" cy="15" r="1.6" /></svg>
       <span>${esc(u.filter)}</span><span class="sel-badge" hidden></span>
-    </button>
+    </button>` : ''}
     <div class="sel-chips" aria-label="${esc(u.activeFilters)}" role="group"></div>
     <p class="sel-count" data-sel-count aria-live="polite">${esc(countText(list.length, lang))}</p>
     <div class="sel-colswitch" role="group" aria-label="${esc(u.piecesPerRow)}">
@@ -489,7 +516,7 @@ function shop(lang, list, { showCollections = true, heading }) {
       <span class="sel-colswitch__d">${colBtn('d', 2, false)}${colBtn('d', 3, true)}${colBtn('d', 4, false)}</span>
     </div>
   </div>
-  ${filterSheet(lang, { showCollections, list })}
+  ${sheet}
   <ul class="sel-grid" style="--cols-m:2;--cols-d:3">${list.map((p, i) => card(p, lang, { eager: i < 2 })).join('')}
   </ul>
   <p class="sel-empty" hidden>${esc(u.noResults)}</p>
@@ -594,6 +621,51 @@ ${shop(lang, list, { showCollections: false, heading: name })}
   }, main);
 }
 
+/* KW-style listing: compact title + type pills, products straight away (no hero, no collection tiles). */
+function categoryPage(c, lang, sub) {
+  const u = ui(lang);
+  const section = t(cfg.name, lang);
+  const catName = t(c.name, lang);
+  const name = sub ? t(sub.name, lang) : catName;
+  const list = products.filter((p) => p.category === c.id && (!sub || p.subcategory === sub.id));
+  const pathFor = (l) => (sub ? subPath(c, sub, l) : categoryPath(c, l));
+  const paths = { en: pathFor('en'), ro: pathFor('ro') };
+  const trail = [[section, base(lang)], [catName, categoryPath(c, lang)]];
+  if (sub) trail.push([name, null]);
+  const current = (on) => (on ? ' aria-current="page"' : '');
+  const subnav = c.subcategories.length > 1 ? `
+  <nav class="sel-subnav" aria-label="${esc(u.type)}">
+    <ul>
+      <li><a href="${categoryPath(c, lang)}"${current(!sub)}>${esc(u.all)}</a></li>
+      ${c.subcategories.map((s) => `<li><a href="${subPath(c, s, lang)}"${current(sub && s.id === sub.id)}>${esc(t(s.name, lang))}</a></li>`).join('\n      ')}
+    </ul>
+  </nav>` : '';
+
+  const main = `
+${crumbs(lang, trail)}
+<header class="sel-head">
+  <h1 class="sel-display sel-head__title">${esc(name)}<span class="sel-lime-dot" aria-hidden="true">.</span></h1>${subnav}
+</header>
+${shop(lang, list, { showCategories: false, heading: name })}`;
+
+  return page({
+    lang, paths,
+    title: `${name} · ${section} · Georgiana Gogolan`,
+    description: `${name}. ${t(cfg.meta.description, lang)}`,
+    image: c.image,
+    ld: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `${name} · ${section}`, url: abs(paths[lang]), inLanguage: lang,
+      isPartOf: { '@type': 'CollectionPage', url: abs(base(lang)) },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(productPath(p, lang)), name: t(p.name, lang) })),
+      },
+    },
+  }, main);
+}
+
 function related(p) {
   const score = (o) => o.collections.filter((c) => p.collections.includes(c)).length * 2 + (o.category === p.category ? 1 : 0) + (o.subcategory === p.subcategory ? 1 : 0);
   return products
@@ -619,7 +691,7 @@ function productPage(p, lang) {
         <li>${media(ph, lang, { sizes: '(min-width: 1000px) 58vw, 100vw', eager: i === 0 })}</li>`).join('');
 
   const main = `
-${crumbs(lang, [[section, base(lang)], [t(cat.name, lang), filterPath(lang, { cat: cat.id })], [t(sub.name, lang), filterPath(lang, { cat: cat.id, sub: sub.id })], [name, null]])}
+${crumbs(lang, [[section, base(lang)], [t(cat.name, lang), categoryPath(cat, lang)], [t(sub.name, lang), subPath(cat, sub, lang)], [name, null]])}
 <article class="sel-product">
   <div class="sel-product__gallery">
     <ul class="sel-gallery" aria-label="${esc(u.photos)}" tabindex="0">${gallery}
@@ -702,7 +774,7 @@ ${crumbs(lang, [[section, base(lang)], [t(cat.name, lang), filterPath(lang, { ca
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: section, item: abs(base(lang)) },
-            { '@type': 'ListItem', position: 2, name: t(cat.name, lang), item: abs(filterPath(lang, { cat: cat.id })) },
+            { '@type': 'ListItem', position: 2, name: t(cat.name, lang), item: abs(categoryPath(cat, lang)) },
             { '@type': 'ListItem', position: 3, name },
           ],
         },
@@ -717,6 +789,10 @@ const outputs = new Map();
 LANGS.forEach((lang) => {
   outputs.set(base(lang), landingPage(lang));
   cfg.collections.forEach((c) => outputs.set(collectionPath(c, lang), collectionPage(c, lang)));
+  NAV.categories.forEach((c) => {
+    outputs.set(categoryPath(c, lang), categoryPage(c, lang));
+    c.subcategories.forEach((s) => outputs.set(subPath(c, s, lang), categoryPage(c, lang, s)));
+  });
   products.forEach((p) => outputs.set(productPath(p, lang), productPage(p, lang)));
 });
 
@@ -777,8 +853,8 @@ function menuData(lang) {
     url: base(lang),
     columns: [
       ...NAV.categories.map((c) => ({
-        title: t(c.name, lang), url: filterPath(lang, { cat: c.id }), image: pic(c.image),
-        links: c.subcategories.map((s) => ({ label: t(s.name, lang), url: filterPath(lang, { cat: c.id, sub: s.id }) })),
+        title: t(c.name, lang), url: categoryPath(c, lang), image: pic(c.image),
+        links: c.subcategories.map((s) => ({ label: t(s.name, lang), url: subPath(c, s, lang) })),
       })),
       {
         title: ui(lang).collections, url: base(lang), image: pic(collectionsImage()),
@@ -811,6 +887,10 @@ const today = new Date().toISOString().slice(0, 10);
 const pairs = [
   [base('en'), base('ro'), '0.8'],
   ...cfg.collections.map((c) => [collectionPath(c, 'en'), collectionPath(c, 'ro'), '0.6']),
+  ...NAV.categories.flatMap((c) => [
+    [categoryPath(c, 'en'), categoryPath(c, 'ro'), '0.7'],
+    ...c.subcategories.map((s) => [subPath(c, s, 'en'), subPath(c, s, 'ro'), '0.5']),
+  ]),
   ...products.map((p) => [productPath(p, 'en'), productPath(p, 'ro'), '0.6']),
 ];
 replaceBlock('sitemap.xml', cfg.noindex ? '' : pairs.flatMap(([en, ro, prio]) => [en, ro].map((loc) => `  <url>
@@ -831,6 +911,7 @@ replaceBlock('llms.txt', cfg.noindex ? '' : [
   '',
   `- [${t(cfg.name, 'en')}](${abs(base('en'))}): all pieces, filterable by category and collection.`,
   ...cfg.collections.map((c) => `- [${t(c.name, 'en')}](${abs(collectionPath(c, 'en'))}): ${t(c.line, 'en')}`),
+  ...NAV.categories.map((c) => `- [${t(c.name, 'en')}](${abs(categoryPath(c, 'en'))}): ${c.subcategories.map((s) => t(s.name, 'en')).join(', ')}.`),
   ...products.map((p) => `- [${t(p.name, 'en')}, ${p.brand}](${abs(productPath(p, 'en'))}): ${t(p.why, 'en')}`),
   '',
 ].join('\n'));
@@ -839,5 +920,5 @@ warnings.forEach((w) => console.warn('  ! ' + w));
 if (demoLinks.length) {
   console.warn(`  ! Demo data: ${demoLinks.length} of ${products.length} pieces still link to example.com. Replace before going live.`);
 }
-console.log(`The Selection built: ${outputs.size} pages (per language: 1 landing, ${cfg.collections.length} collections, ${products.length} products).`);
+console.log(`The Selection built: ${outputs.size} pages (per language: 1 landing, ${cfg.collections.length} collections, ${NAV.categories.length} categories + ${NAV.categories.reduce((n, c) => n + c.subcategories.length, 0)} types, ${products.length} products).`);
 console.log(`  EN: ${base('en')}   RO: ${base('ro')}`);

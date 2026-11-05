@@ -231,6 +231,7 @@
       if (!link) return;
       const id = link.getAttribute('href');
       if (id === '#' || id === '#top') {
+        if (id === '#top') focusTarget(document.getElementById('top'));
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: GG.scrollBehavior() });
         clearHash();
@@ -238,16 +239,28 @@
       }
       const tgt = document.querySelector(id);
       if (tgt) {
+        focusTarget(tgt);
+        if (link.classList.contains('skip-link')) return;
         e.preventDefault();
-        const navEl = document.getElementById('nav');
-        const nh = navEl ? navEl.offsetHeight : 0;
-        window.scrollTo({
-          top: tgt.getBoundingClientRect().top + window.scrollY - nh - 20,
-          behavior: GG.scrollBehavior()
-        });
+        const top = tgt.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top - navOffset(top), behavior: GG.scrollBehavior() });
         clearHash();
       }
     });
+
+    function focusTarget(target) {
+      if (!target) return;
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+
+    // shared.js hides the header while scrolling down past 400px and shows it when scrolling up,
+    // so only leave room for it when the header will still be visible on arrival.
+    function navOffset(targetY) {
+      const navEl = document.getElementById('nav');
+      if (!navEl || (targetY > window.scrollY && targetY > 400)) return 0;
+      return navEl.offsetHeight;
+    }
   }
 
   /* ── Pointer-follow ambient glow (fine pointers only) ── */
