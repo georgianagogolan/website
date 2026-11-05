@@ -67,10 +67,13 @@ const chrome = spawn(CHROME, [
   '--no-default-browser-check', '--disable-gpu', '--no-proxy-server',
   ...(process.platform === 'linux' ? ['--no-sandbox'] : []), 'about:blank',
 ], { stdio: 'ignore' });
-function shutdown(code) {
+const chromeExited = new Promise((r) => chrome.once('exit', r));
+async function shutdown(code) {
   try { chrome.kill('SIGKILL'); } catch { /* already gone */ }
   server.close();
-  fs.rmSync(profile, { recursive: true, force: true });
+  // Chrome keeps writing to its profile until it has fully exited.
+  await Promise.race([chromeExited, sleep(5000)]);
+  try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp dir, OS cleans up */ }
   process.exit(code);
 }
 setTimeout(() => { console.error('Global timeout reached.'); shutdown(1); }, 8 * 60 * 1000).unref();
@@ -186,6 +189,17 @@ async function click(sel) {
   await sleep(250);
 }
 const scrollTop = async () => { await evaluate(`window.scrollTo({ top: 0, behavior: 'instant' })`); await sleep(250); };
+// Polls a page expression until it is truthy (CI runners are slower than a laptop); returns the last value.
+async function waitFor(expr, ms = 5000) {
+  const end = Date.now() + ms;
+  let v;
+  do {
+    v = await evaluate(expr);
+    if (v) return v;
+    await sleep(100);
+  } while (Date.now() < end);
+  return v;
+}
 const sitePath = (href) => new URL(href).pathname.slice(BASE.length - 1);
 
 const results = [];
@@ -213,8 +227,10 @@ await section('pages', async () => {
   let bad = 0;
   for (const u of pages) {
     await go(u);
+    // Wait for async work: menu.json fetch (mega menu) and scroll-reveal of the first screen.
+    await waitFor(`(document.body.classList.contains('sel') || location.pathname.includes('privacy') || !!document.querySelector('.nav-mega'))
+      && [...document.querySelectorAll('.rv')].every((e) => { const r = e.getBoundingClientRect(); return !(r.top < innerHeight && r.bottom > 0 && r.width > 0) || e.classList.contains('is-visible'); })`, 4000);
     const info = await evaluate(`(async () => {
-      await new Promise((r) => setTimeout(r, 150));
       const inView = [...document.querySelectorAll('.rv')].filter((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width > 0; });
       return {
         h1: !!document.querySelector('h1'),
@@ -257,11 +273,12 @@ await section('404', async () => {
 await section('mega', async () => {
   await viewport(1440, 900);
   await go('/');
+  await waitFor(`!!document.querySelector('[aria-controls=nav-mega]')`);
   const trig = await evaluate(`(() => { const a = document.querySelector('[aria-controls=nav-mega]'); if (!a) return null; const r = a.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
   check('mega', !!trig, 'Selection mega menu is built from menu.json');
   if (!trig) return;
   await mouse(trig.x, trig.y);
-  await sleep(400);
+  await waitFor(`!document.getElementById('nav-mega').hidden`);
   const m = await evaluate(`({ open: !document.getElementById('nav-mega').hidden, cols: document.querySelectorAll('.nav-mega-col').length,
     links: [...document.querySelectorAll('.nav-mega a')].map((a) => a.href) })`);
   check('mega', m.open && m.cols > 0, 'hover opens the mega menu', m);
@@ -277,8 +294,7 @@ await section('search', async () => {
   for (const u of ['/', '/ro/']) {
     await go(u);
     await click('.nav-search');
-    await sleep(200);
-    check('search', await evaluate(`document.querySelector('.search-overlay').classList.contains('is-open') && document.activeElement.classList.contains('search-input')`), `${u} search opens and focuses the input`);
+    check('search', await waitFor(`document.querySelector('.search-overlay').classList.contains('is-open') && document.activeElement.classList.contains('search-input')`), `${u} search opens and focuses the input`);
     await send('Input.insertText', { text: 'baxter' });
     await sleep(150);
     check('search', await evaluate(`document.querySelectorAll('.search-results a').length`) > 0, `${u} search "baxter" finds results`);
@@ -302,7 +318,7 @@ await section('home', async () => {
   }
   await scrollTop();
   await click('.nav-center a[href$="#work"]');
-  await sleep(2500);
+  await waitFor(`(() => { const t = document.getElementById('work').getBoundingClientRect().top; return t > -50 && t < 200; })()`, 6000);
   const top = await evaluate(`document.getElementById('work').getBoundingClientRect().top`);
   check('home', top > -50 && top < 200, 'nav "Projects" link scrolls to #work', { top });
 });
@@ -321,22 +337,22 @@ await section('contact', async () => {
   await fill('test@example.com');
   formPosts = [];
   await click('#contact-form [type=submit]');
-  await sleep(800);
+  await waitFor(`document.querySelector('#contact-form .form-success')?.classList.contains('is-visible')`);
   const ok = await evaluate(`({ success: document.querySelector('#contact-form .form-success')?.classList.contains('is-visible'), reset: document.querySelector('#contact-form [name=name]').value === '' })`);
   check('contact', formPosts.length === 1 && formPosts[0].method === 'POST' && ok.success && ok.reset, 'valid form posts to Formspree and shows success', { formPosts, ok });
   failForms = true;
   await fill('test@example.com');
   await click('#contact-form [type=submit]');
-  await sleep(800);
+  const shown = await waitFor(`/@/.test(document.querySelector('#contact-form .form-status')?.textContent || '') && !document.querySelector('#contact-form [type=submit]').disabled`);
   failForms = false;
-  check('contact', await evaluate(`/@/.test(document.querySelector('#contact-form .form-status')?.textContent || '') && !document.querySelector('#contact-form [type=submit]').disabled`), 'server error shows the fallback email');
+  check('contact', shown && await evaluate(`/@/.test(document.querySelector('#contact-form .form-status')?.textContent || '') && !document.querySelector('#contact-form [type=submit]').disabled`), 'server error shows the fallback email');
 });
 
 await section('lang', async () => {
   await go('/');
   await click('[data-lang=ro]');
-  await sleep(1500);
-  const p = await evaluate('location.pathname');
+  const p = await waitFor(`location.pathname.startsWith(${JSON.stringify(BASE + 'ro/')}) && document.readyState === 'complete' && location.pathname`, 8000)
+    || await evaluate('location.pathname');
   check('lang', p.startsWith(BASE + 'ro/'), 'EN -> RO language switch', p);
 });
 
@@ -359,12 +375,12 @@ await section('mobile', async () => {
   await go('/');
   await click('#nav-hamburger');
   await click('#mobile-menu a[href$="#contact"]');
-  await sleep(2500);
-  check('mobile', await evaluate(`!document.getElementById('mobile-menu').classList.contains('is-open') && Math.abs(document.getElementById('contact').getBoundingClientRect().top) < 300`), 'menu link closes the menu and scrolls to the section');
+  check('mobile', await waitFor(`!document.getElementById('mobile-menu').classList.contains('is-open') && Math.abs(document.getElementById('contact').getBoundingClientRect().top) < 300`), 'menu link closes the menu and scrolls to the section');
   if (await evaluate(`document.querySelectorAll('.reels-dot').length`) > 1) {
+    // Fresh load: the smooth scroll from the previous step would move the page under the click.
+    await go('/');
     await click('.reels-dot:last-child');
-    await sleep(2000);
-    check('mobile', await evaluate(`document.querySelector('.reels-dot:last-child').classList.contains('is-active')`), 'reels dots scroll the carousel');
+    check('mobile', await waitFor(`document.querySelector('.reels-dot:last-child').classList.contains('is-active')`), 'reels dots scroll the carousel');
   }
 });
 
@@ -379,8 +395,8 @@ await section('newsletter', async () => {
     await evaluate(`(() => { const f = document.querySelector('.newsletter-form'); f.querySelector('[name=email]').value = 'a@example.com'; f.querySelector('[name=gdpr_consent]').checked = true; })()`);
     formPosts = [];
     await click('.newsletter-form button[type=submit]');
-    await sleep(800);
-    check('newsletter', formPosts.length === 1 && await evaluate(`document.querySelector('.newsletter-form .form-success').classList.contains('is-visible')`), `${u} valid submit posts and shows success`, formPosts);
+    const success = await waitFor(`document.querySelector('.newsletter-form .form-success').classList.contains('is-visible')`);
+    check('newsletter', formPosts.length === 1 && success && await evaluate(`document.querySelector('.newsletter-form .form-success').classList.contains('is-visible')`), `${u} valid submit posts and shows success`, formPosts);
   }
 });
 
@@ -391,7 +407,7 @@ await section('selection', async () => {
   const sel = (q) => `document.querySelectorAll('#sel-shop .sel-card:not([hidden])').length${q || ''}`;
   const total = await evaluate(sel());
   await click('.sel-toolbar__filter');
-  check('selection', await evaluate(`!document.getElementById('sel-filters').hidden`), 'filter sheet opens');
+  check('selection', await waitFor(`!document.getElementById('sel-filters').hidden`), 'filter sheet opens');
   await click('.sel-opt[data-group=cat]:not([data-value=""])');
   const f = await evaluate(`({ n: ${sel()}, cat: new URLSearchParams(location.search).get('cat'), badge: document.querySelector('.sel-badge').textContent, chips: document.querySelectorAll('.sel-chip').length })`);
   check('selection', f.n > 0 && f.n < total && f.cat && f.badge === '1' && f.chips === 1, `category filter narrows ${total} -> ${f.n} and updates URL/badge/chip`, f);
@@ -409,7 +425,7 @@ await section('selection', async () => {
   }
   await scrollTop();
   await click('.sel-nav__trigger');
-  check('selection', await evaluate(`!document.getElementById('sel-mega').hidden`), 'Selection menu opens on click');
+  check('selection', await waitFor(`!document.getElementById('sel-mega').hidden`), 'Selection menu opens on click');
   await key('Escape');
   check('selection', await evaluate(`document.getElementById('sel-mega').hidden`), 'Selection menu closes on Escape');
 
@@ -423,7 +439,7 @@ await section('selection', async () => {
   await viewport(390, 844, true);
   await go('/ro/selectie/');
   await click('.sel-burger');
-  check('selection', await evaluate(`!document.getElementById('sel-drawer').hidden`), 'mobile drawer opens');
+  check('selection', await waitFor(`!document.getElementById('sel-drawer').hidden`), 'mobile drawer opens');
   await key('Escape');
   check('selection', await evaluate(`document.getElementById('sel-drawer').hidden`), 'mobile drawer closes on Escape');
 });
@@ -447,5 +463,9 @@ await section('fallbacks', async () => {
 const failed = results.filter((r) => !r[0]);
 for (const [ok, area, msg] of results) console.log(`${ok ? '  ✓' : '  ✗'} [${area}] ${msg}`);
 console.log(`\n${results.length - failed.length} passed, ${failed.length} failed (base path ${BASE})`);
+// Shown on the GitHub Actions run summary page.
+if (process.env.GITHUB_ACTIONS) {
+  for (const [, area, msg] of failed) console.log(`::error title=Site test failed (${area})::${msg.replace(/\r?\n/g, ' ')}`);
+}
 ws.close();
-shutdown(failed.length ? 1 : 0);
+await shutdown(failed.length ? 1 : 0);
