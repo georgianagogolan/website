@@ -70,7 +70,7 @@ function main() {
         if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
       }
       if (!fs.existsSync(target)) {
-        if (KNOWN_MISSING.some((re) => re.test(target))) warnings.add(`known missing: ${rel(target)}`);
+        if (KNOWN_MISSING.some((re) => re.test(rel(target)))) warnings.add(`known missing: ${rel(target)}`);
         else errors.push(`${rel(page)}: missing "${url}"`);
         continue;
       }
