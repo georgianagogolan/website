@@ -39,6 +39,16 @@ Two safeguards enforce this: `tools/build.mjs` leaves internal files out, and `t
 
 Create the environment with its reviewer **before** adding the login details. Never put them in files, chats or repository-wide secrets.
 
+## If a run fails
+
+| Message | What to do |
+|---|---|
+| The server did not answer | Retried three times already. Use **Re-run failed jobs** in about 15 minutes. If it keeps happening, ask Romarg whether their firewall blocks GitHub's addresses on port 21 |
+| The server refused the login | Check user and password in the `production` environment |
+| Stopped by a connection or server error | Run it again: it continues with the files that are still missing |
+| SKIPPED .htaccess, or the old one is back | The site runs with the previous rules. Compare the files before trying again |
+| Check the live website failed | The upload is complete. Read the message and open the website |
+
 ## .htaccess
 
 Server rules: caching, the "page not found" page and security headers. A mistake in it can take the whole site down, so the workflow takes extra care:

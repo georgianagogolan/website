@@ -37,6 +37,29 @@ class FTPS(ftplib.FTP_TLS):
         return conn, size
 
 
+def connect(host, port, user, password):
+    """Logs in over an encrypted connection. Retries if the server does not answer, but never a refused login."""
+    waits = [int(x) for x in os.environ.get("RETRY_WAITS", "15,30,60").split(",")]
+    for attempt, wait in enumerate([*waits, None], 1):
+        ftp = FTPS(context=ssl.create_default_context(), timeout=30)
+        try:
+            ftp.connect(host, port)
+            ftp.login(user, password)
+            ftp.prot_p()
+            return ftp
+        except ssl.SSLCertVerificationError as e:
+            sys.exit(f"The server's certificate is not valid for this name ({e.verify_message}). Nothing was changed.")
+        except ftplib.error_perm as e:
+            sys.exit(f"The server refused the login: {e}. Check user and password in the production environment. Nothing was changed.")
+        except (OSError, EOFError, ftplib.Error) as e:
+            ftp.close()
+            print(f"Attempt {attempt}: no connection to the server ({type(e).__name__}).", flush=True)
+            if wait is None:
+                sys.exit("The server did not answer. Nothing was changed. Try 'Re-run failed jobs' in about 15 minutes; "
+                         "if it keeps happening, see docs/romarg-release.md.")
+            time.sleep(wait)
+
+
 def remote_bytes(ftp, path):
     """Content of a remote file, or None if it does not exist."""
     buf = io.BytesIO()
@@ -119,10 +142,7 @@ def main():
 
     root = env["FTP_DIR"]
     host, _, port = env["FTP_HOST"].partition(":")
-    ftp = FTPS(context=ssl.create_default_context(), timeout=60)
-    ftp.connect(host, int(port or 21))
-    ftp.login(env["FTP_USER"], env["FTP_PASSWORD"])
-    ftp.prot_p()
+    ftp = connect(host, int(port or 21), env["FTP_USER"], env["FTP_PASSWORD"])
     ftp.cwd(root)
 
     for f in MUST_EXIST:
@@ -177,4 +197,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, EOFError, ftplib.Error) as e:
+        sys.exit(f"Stopped by a connection or server error: {type(e).__name__}: {e}\n"
+                 "Files listed as uploaded are online, the others are unchanged. It is safe to run this again.")
