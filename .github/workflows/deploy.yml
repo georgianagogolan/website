@@ -40,6 +40,9 @@ jobs:
       - name: Check links
         run: node tools/test-links.mjs
 
+      - name: Audit pages
+        run: python3 tools/site_audit.py _site
+
       - name: Test site in Chrome
         run: node tools/test-site.mjs
         env:
