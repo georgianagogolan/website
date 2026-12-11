@@ -14,21 +14,26 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, '_site');
 const BASE = ('/' + (process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '') + '/').replace('//', '/');
 
-const SKIP_TOP = new Set(['.git', '.github', '.gitignore', '.idea', '.vscode', '_site', 'tools', 'node_modules']);
+// Internal files never reach _site/, and only _site/ is ever published (tools/site_audit.py checks this again).
+// Hidden files stay out too, except .well-known. That includes .htaccess: the server keeps its own copy.
+const SKIP_TOP = new Set(['_site', 'tools', 'docs', 'node_modules']);
+const isInternal = (name) => SKIP_TOP.has(name) || /\.md$/i.test(name) || (name.startsWith('.') && name !== '.well-known');
 const SKIP_FILES = new Set([
   'selection-data/section.json',
   'selection-data/products.json',
   'selection-data/.generated.json',
 ]);
 
-/* 1. The Selection pages, menu.json, sitemap and llms.txt blocks */
-execFileSync(process.execPath, [path.join(ROOT, 'tools/build-selection.mjs')], { stdio: 'inherit' });
+/* 1. The Selection pages, menu.json, sitemap and llms.txt blocks (branches without the shop skip this) */
+if (fs.existsSync(path.join(ROOT, 'selection-data/section.json'))) {
+  execFileSync(process.execPath, [path.join(ROOT, 'tools/build-selection.mjs')], { stdio: 'inherit' });
+}
 
 /* 2. Copy the site (sources and build tooling stay out) */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
 for (const name of fs.readdirSync(ROOT)) {
-  if (SKIP_TOP.has(name) || name === '.DS_Store') continue;
+  if (isInternal(name)) continue;
   fs.cpSync(path.join(ROOT, name), path.join(OUT, name), {
     recursive: true,
     filter: (src) => {

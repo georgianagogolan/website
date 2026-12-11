@@ -104,6 +104,18 @@ for p in pages:
 
 rel = lambda p: p.relative_to(ROOT).as_posix()
 
+# 0. Only website files may be published: no tools, docs, data sources or hidden files.
+INTERNAL_DIRS = {"tools", "docs", "node_modules"}
+INTERNAL_SUFFIXES = {".md", ".py", ".mjs", ".yml", ".yaml", ".sh", ".log", ".zip"}
+INTERNAL_FILES = {"selection-data/section.json", "selection-data/products.json"}
+leaked = []
+for p in sorted(ROOT.rglob("*")):
+    parts = p.relative_to(ROOT).parts
+    if p.is_file() and (parts[0] in INTERNAL_DIRS or p.suffix.lower() in INTERNAL_SUFFIXES or rel(p) in INTERNAL_FILES
+                        or any(x.startswith(".") for x in parts if x != ".well-known")):
+        leaked.append(rel(p))
+check("No internal files (tools, docs, markdown, hidden files) in the site", not leaked, leaked)
+
 # 1. Inline code. JSON-LD and speculation rules are data, not executable script.
 data_types = {"application/ld+json", "speculationrules"}
 bad = [rel(p) for p, g in parsed.items() if any(t not in data_types for t in g.inline_scripts)]

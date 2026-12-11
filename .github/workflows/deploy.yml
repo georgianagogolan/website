@@ -1,25 +1,22 @@
-name: Build and deploy
+name: Test and preview
 
-# Publishes to GitHub Pages (https://georgianagogolan.github.io/website/) ONLY.
-# It never touches the live site at Romarg; production needs its own, separately approved workflow.
-# There is one preview address, so it always shows the most recently pushed branch (see version.txt there).
+# Every branch below is built and tested. Only preview and release/* are published, and only to the
+# GitHub Pages preview (https://georgianagogolan.github.io/website/). That address shows whichever was pushed last.
+# Nothing here touches the live site at Romarg. Branching rules: docs/branching.md
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, preview, 'feature/**', 'release/**']
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
 
@@ -36,14 +33,16 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
-      # A failing test stops the job, so nothing is deployed.
+      # A failing test stops the job, so nothing is published.
       - name: Check links
         run: node tools/test-links.mjs
 
       - name: Audit pages
         run: python3 tools/site_audit.py _site
 
+      # These tests cover the new design (search, The Selection), so they only run where it exists.
       - name: Test site in Chrome
+        if: hashFiles('selection-data/section.json') != ''
         run: node tools/test-site.mjs
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -56,9 +55,16 @@ jobs:
         with:
           path: _site
 
-  deploy:
+  publish-preview:
     needs: build
+    if: github.ref == 'refs/heads/preview' || startsWith(github.ref, 'refs/heads/release/')
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
