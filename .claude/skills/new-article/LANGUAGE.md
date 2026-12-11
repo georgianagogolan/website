@@ -49,4 +49,4 @@ Each article has its own temperature: an event report is chatty, a brand spotlig
 
 Without that skill, do the pass by hand: look for dashes, sales words (*stunning, nestled, showcase, elevate, testament*), and *-ing* phrases at the end of sentences that the original does not have.
 
-Afterwards compare with the original once more, sentence by sentence. The original itself never goes through the humanizer or any other rewriting.
+Afterwards compare with the original once more, sentence by sentence. For the original, the humanizer's patterns only serve to find passages to report (SKILL.md, step 2). Its text changes only where the owner approved the exact wording.

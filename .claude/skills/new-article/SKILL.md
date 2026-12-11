@@ -33,9 +33,12 @@ Settle these with the owner, in one message, asking only what the material leave
 
 ## 2. Proofread without touching
 
-List possible problems in the original: typos, missing diacritics, names, dates, facts that contradict each other. Show each as *current → suggestion* and let the owner decide. Apply approved ones to `approved.txt` only. Style is the owner's and is not on the list.
+Give the owner two separate lists. They decide on every item; apply approved ones to `approved.txt` only.
 
-**Done when** every item is approved or rejected by the owner, or the list was empty.
+1. **Errors**: typos, missing diacritics, names, dates, facts that contradict each other. Show *current → suggestion*.
+2. **Sounds like AI**: read the original against the patterns of the `humanizer` skill, as a reader, and report only what stands out strongly. For each: the exact quote, why it sounds like AI in a few plain words, and one suggestion in the author's voice using only facts from the text. Strongest first, ten at most; say so if there is nothing. These are impressions, not proof, so never claim that a text was written by AI. Jokes, personal opinions and deliberate short lines are the author's voice and stay off the list.
+
+**Done when** every item on both lists is approved or rejected by the owner, or both lists were empty.
 
 ## 3. Translate
 
@@ -98,6 +101,7 @@ Merge into `preview`, push, and confirm the new version is online through `/vers
 - both preview links
 - the translation side by side with the original, with doubtful passages marked
 - titles, descriptions and alt text you wrote
+- items from step 2 the owner has not decided yet
 - open questions
 
 The owner reads the translation; a script cannot judge tone. Going live follows `docs/branching.md` and `docs/romarg-release.md`, with separate approvals for `main` and for Romarg.
