@@ -1,4 +1,5 @@
 name: Release to Romarg (live website)
+run-name: "Release: ${{ inputs.mode }} (${{ github.ref_name }})"
 
 # The ONLY workflow that can change https://georgianagogolan.com. Rules: docs/romarg-release.md
 # - Starts only by hand (Actions > this workflow > Run workflow), only from main.
@@ -73,13 +74,7 @@ jobs:
           FTP_DIR: ${{ vars.ROMARG_FTP_DIR }}
         run: python3 tools/release.py ${{ inputs.mode == 'upload' && '--upload' || '' }}
 
+      # Runs after the upload, so a failure here does not mean the upload failed. The message says which it is.
       - name: Check the live website
         if: inputs.mode == 'upload'
-        run: |
-          set -euo pipefail
-          want=$(grep -oE 'css/style\.css\?v=[0-9a-f]+' _site/index.html | head -1)
-          curl -fsS --retry 5 --retry-delay 5 "https://georgianagogolan.com/?check=$GITHUB_RUN_ID" | grep -qF "$want" \
-            || { echo "::error::The live home page does not show the new version."; exit 1; }
-          for p in ro/ designingladolcevita/ privacy-policy/ sitemap.xml; do
-            curl -fsS --retry 3 -o /dev/null "https://georgianagogolan.com/$p" && echo "OK /$p"
-          done
+        run: bash tools/check-live.sh

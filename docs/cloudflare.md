@@ -3,6 +3,8 @@
 Cloudflare sits between visitors and Romarg: DNS, HTTPS, caching, protection and visitor statistics.
 It is configured by hand in the Cloudflare dashboard. Nothing in this repository changes it.
 
+**Status 11 December 2026:** steps 1 to 5 are done and checked. Step 6 (HSTS) is open.
+
 Change one thing at a time, in this order, and check the website after each step.
 
 | # | Where | Setting | Why |
@@ -21,6 +23,10 @@ Set 1 before 2: with the mode "Flexible", some setups end in a redirect loop.
 - **Mail records (MX, SPF, DMARC).** Changing them can stop email.
 - **Web Analytics.** Works without cookies and is described in the privacy policy, section 3. If it is switched off or another statistics tool is added, update the policy in both languages.
 - **Rocket Loader**: keep off. It changes how the scripts load and can break the site.
+
+## If visitors still see an old file
+
+Cloudflare keeps copies of some files. After a release, Caching > Configuration > **Purge Everything** clears them. It is safe, the copies rebuild themselves.
 
 ## FTP
 

@@ -1,6 +1,6 @@
 # Releasing to Romarg
 
-**Status: workflow ready, not connected.** It cannot do anything until the `production` environment below exists.
+**Status: in use.** First release on 11 December 2026.
 
 ## What may be uploaded
 
