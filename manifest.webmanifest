@@ -3,20 +3,20 @@
   "short_name": "Georgiana Gogolan",
   "description": "Architect, interior designer and content creator — designing spaces, stories, and brands.",
   "lang": "en",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0F0F0E",
   "theme_color": "#0F0F0E",
   "icons": [
     {
-      "src": "/assets/logo/favicon-192.png",
+      "src": "assets/logo/favicon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/assets/logo/favicon-512.png",
+      "src": "assets/logo/favicon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

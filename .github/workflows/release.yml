@@ -1,0 +1,85 @@
+name: Release to Romarg (live website)
+
+# The ONLY workflow that can change https://georgianagogolan.com. Rules: docs/romarg-release.md
+# - Starts only by hand (Actions > this workflow > Run workflow), only from main.
+# - Waits for approval in the "production" environment, which also holds the login details.
+# - "list" only shows what would be uploaded. "upload" adds and updates files; nothing is ever deleted.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list = show the files only, upload = change the live website"
+        type: choice
+        options: [list, upload]
+        default: list
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # No BASE_PATH: the live site is served from the domain root.
+      - run: node tools/build.mjs
+      - run: node tools/test-links.mjs
+      - run: python3 tools/site_audit.py _site
+      - name: Test site in Chrome
+        if: hashFiles('selection-data/section.json') != ''
+        run: node tools/test-site.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: _site
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://georgianagogolan.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: _site
+
+      - name: ${{ inputs.mode == 'upload' && 'Upload to the live website' || 'List files (nothing is changed)' }}
+        env:
+          FTP_HOST: ${{ secrets.ROMARG_FTP_HOST }}
+          FTP_USER: ${{ secrets.ROMARG_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.ROMARG_FTP_PASSWORD }}
+          # Website folder as the FTP account sees it: /public_html, or / for an account limited to that folder.
+          FTP_DIR: ${{ vars.ROMARG_FTP_DIR }}
+        run: python3 tools/release.py ${{ inputs.mode == 'upload' && '--upload' || '' }}
+
+      - name: Check the live website
+        if: inputs.mode == 'upload'
+        run: |
+          set -euo pipefail
+          want=$(grep -oE 'css/style\.css\?v=[0-9a-f]+' _site/index.html | head -1)
+          curl -fsS --retry 5 --retry-delay 5 "https://georgianagogolan.com/?check=$GITHUB_RUN_ID" | grep -qF "$want" \
+            || { echo "::error::The live home page does not show the new version."; exit 1; }
+          for p in ro/ designingladolcevita/ privacy-policy/ sitemap.xml; do
+            curl -fsS --retry 3 -o /dev/null "https://georgianagogolan.com/$p" && echo "OK /$p"
+          done

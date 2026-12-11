@@ -11,9 +11,6 @@ export const KNOWN_MISSING = [
   /designingladolcevita\/abau-metal-decor\/abau-\d\.webp$/,
 ];
 
-// Faults already present in the old live design (no shop folder). Reported as warnings there, errors everywhere else.
-const OLD_DESIGN_FAULTS = new Set(['/manifest.webmanifest', '../../#services']);
-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '_site');
 
 function main() {
@@ -58,10 +55,6 @@ function main() {
     for (const url of urls) {
       if (!url || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) continue;
       refs++;
-      if (oldDesign && OLD_DESIGN_FAULTS.has(url)) {
-        warnings.add(`old design: link "${url}" does not resolve everywhere`);
-        continue;
-      }
       if (url.startsWith('/')) {
         errors.push(`${rel(page)}: root-relative link "${url}" breaks when the site is served from a sub-path`);
         continue;
