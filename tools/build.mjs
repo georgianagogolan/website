@@ -15,7 +15,7 @@ const OUT = path.join(ROOT, '_site');
 const BASE = ('/' + (process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '') + '/').replace('//', '/');
 
 // Internal files never reach _site/, and only _site/ is ever published (tools/site_audit.py checks this again).
-// Hidden files stay out too, except .well-known. That includes .htaccess: the server keeps its own copy.
+// Hidden files stay out too, except .well-known. .htaccess is handled separately by tools/release.py.
 const SKIP_TOP = new Set(['_site', 'tools', 'docs', 'node_modules']);
 const isInternal = (name) => SKIP_TOP.has(name) || /\.md$/i.test(name) || (name.startsWith('.') && name !== '.well-known');
 const SKIP_FILES = new Set([

@@ -11,7 +11,7 @@ Only the contents of `_site/`, built from `main`. Never upload the repository fo
 | pages, `assets/`, `css/`, `js/` | `tools/`, `docs/`, `.github/`, `.git/` |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | all Markdown files (`README.md`, `CLAUDE.md`, ...) |
 | `favicon.ico`, `manifest.webmanifest` | shop source data (`section.json`, `products.json`) |
-| `404.html`, shop pages (once released) | hidden files such as `.htaccess` and `.gitignore` |
+| `404.html`, shop pages (once released) | hidden files such as `.gitignore` (only `.htaccess` is handled, see below) |
 
 Two safeguards enforce this: `tools/build.mjs` leaves internal files out, and `tools/site_audit.py` stops the run if one gets in.
 
@@ -24,7 +24,7 @@ Two safeguards enforce this: `tools/build.mjs` leaves internal files out, and `t
 | `list` (default) | Compares and lists new and changed files. Changes nothing |
 | `upload` | Uploads exactly those files, pages last |
 
-`tools/release.py` does the work. It **never deletes** website files, so `.htaccess`, `.well-known/` and `cgi-bin/` stay. It stops if the folder does not look like the website, and it only uses encrypted, verified connections.
+`tools/release.py` does the work. It **never deletes** website files, so server folders such as `.well-known/` and `cgi-bin/` stay. It stops if the folder does not look like the website, and it only uses encrypted, verified connections.
 
 **Undo a release:** restore the previous version on `main` with a new commit (`git revert`), then release again.
 
@@ -41,9 +41,11 @@ Create the environment with its reviewer **before** adding the login details. Ne
 
 ## .htaccess
 
-The server's `.htaccess` is not uploaded automatically, because a mistake in it can take the whole site down.
-The copy in this repository shows how it should look: caching, the "page not found" page and security headers.
-To update it, keep a backup of the server's file, replace it by hand, and check the site immediately.
+Server rules: caching, the "page not found" page and security headers. A mistake in it can take the whole site down, so the workflow takes extra care:
+
+- It is uploaded last, after all website files.
+- It is skipped if the server's file has lines that are missing here, for example added by the hosting panel. Copy those lines into this repository first.
+- The site is checked right afterwards. If it stops working, the old file is put back automatically and the run fails.
 
 ## Before every release
 

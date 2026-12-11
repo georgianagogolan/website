@@ -23,4 +23,7 @@ for path in "" ro/ designingladolcevita/ privacy-policy/ sitemap.xml; do
     echo "::error::The files are uploaded, but the home page still shows an older version."; failed=1
   fi
 done
+code=$(curl -sS -o "$page" -w '%{http_code}' --max-time 30 "$site/no-such-page-$RANDOM")
+if [ "$code" = 404 ] && grep -qF "Page not found" "$page"; then echo "OK own 404 page"
+else echo "::warning::The own 'page not found' page is not active (code $code). See .htaccess in docs/romarg-release.md."; fi
 exit $failed
