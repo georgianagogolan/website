@@ -1,10 +1,79 @@
 /**
  * Georgiana Gogolan — Main Script (home pages)
- * Contact form, social tabs, reels carousel, smooth scroll, ambient glow, stat counters.
- * Page copy is static HTML (EN and RO are separate pages). Depends on: shared.js (GG global)
+ * i18n engine, announcement bar, contact form, newsletter, smooth scroll
+ * Depends on: shared.js (GG global), i18n.js (TRANSLATIONS global)
  */
 (function () {
   'use strict';
+
+  const STORAGE_KEY = 'gg-lang';
+  const SUPPORTED = ['en', 'ro'];
+
+  /* ── Language detection ── */
+  function detectLang() {
+    // Per-page body attribute takes priority (works locally and in production)
+    const pageLang = document.body && document.body.getAttribute('data-lang-current');
+    if (pageLang && SUPPORTED.indexOf(pageLang) !== -1) return pageLang;
+    // URL-based fallback: check for /ro/ segment anywhere in the path
+    if (/\/ro(\/|$)/.test(window.location.pathname)) return 'ro';
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
+    return 'en';
+  }
+
+  /* ── Apply all translations ── */
+  function applyTranslations(lang) {
+    const d = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    document.documentElement.lang = lang;
+    if (d.pageTitle) document.title = d.pageTitle;
+
+    const md = document.querySelector('meta[name="description"]');
+    if (md && d.metaDescription) md.setAttribute('content', d.metaDescription);
+
+    // Text content
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const k = el.getAttribute('data-i18n');
+      if (d[k] != null) el.textContent = d[k];
+    });
+    // HTML content (for strings with markup)
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      const k = el.getAttribute('data-i18n-html');
+      if (d[k] != null) el.innerHTML = d[k];
+    });
+    // Placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (d[k] != null) el.setAttribute('placeholder', d[k]);
+    });
+    // Aria-labels
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      const k = el.getAttribute('data-i18n-aria');
+      if (d[k] != null) el.setAttribute('aria-label', d[k]);
+    });
+    // Alt text
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      const k = el.getAttribute('data-i18n-alt');
+      if (d[k] != null) el.setAttribute('alt', d[k]);
+    });
+    // Language toggle buttons
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      const active = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    localStorage.setItem(STORAGE_KEY, lang);
+
+    // Re-stamp footer year after translations (prevents i18n overwriting dynamic year)
+    GG.initFooterYear();
+  }
+
+  /* ── i18n init ── */
+  function initI18n() {
+    const lang = detectLang();
+    applyTranslations(lang);
+  }
+
 
   /* ── Active nav link highlight on scroll (home-page only) ── */
   function initNavHighlight() {
@@ -40,13 +109,6 @@
     const form = document.getElementById('contact-form');
     if (!form) return;
 
-    const TIMEOUT_MS = 15000;
-    const btn = form.querySelector('[type="submit"]');
-    const btnLabel = btn.textContent;
-    const suc = form.querySelector('.form-success');
-    const status = form.querySelector('.form-status');
-    const fields = ['name', 'email', 'message'].map(function (n) { return form.querySelector('[name="' + n + '"]'); });
-
     function clearError(input) {
       input.removeAttribute('aria-invalid');
       const errEl = document.getElementById(input.getAttribute('aria-describedby'));
@@ -61,74 +123,66 @@
       input.classList.add('is-invalid');
     }
 
-    // Returns the first invalid field, or null when the form is valid.
     function validate() {
-      let firstInvalid = null;
-      fields.forEach(function (input) {
-        clearError(input);
-        const value = input.value.trim();
-        let msg = '';
-        if (input.name === 'email') {
-          if (!GG.isEmail(value)) msg = GG.t('email');
-        } else if (!value) {
-          msg = GG.t('required');
-        }
-        if (msg) {
-          setError(input, msg);
-          if (!firstInvalid) firstInvalid = input;
-        }
-      });
-      return firstInvalid;
-    }
+      const lang = localStorage.getItem(STORAGE_KEY) || 'en';
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      const nm = form.querySelector('[name="name"]');
+      const em = form.querySelector('[name="email"]');
+      const ms = form.querySelector('[name="message"]');
+      let ok = true;
 
-    function showServerError() {
-      if (!status) return;
-      const emailLink = form.closest('.contact-grid').querySelector('a[href^="mailto:"]');
-      status.textContent = GG.t('serverError');
-      if (emailLink) {
-        const a = document.createElement('a');
-        a.href = emailLink.getAttribute('href');
-        a.textContent = emailLink.textContent.trim();
-        status.appendChild(a);
-        status.appendChild(document.createTextNode('.'));
+      clearError(nm); clearError(em); clearError(ms);
+
+      if (!nm.value.trim()) { setError(nm, dict.formErrorRequired || 'Required'); ok = false; }
+      if (!em.value.trim() || !em.validity.valid) {
+        setError(em, dict.formErrorEmail || 'Valid email required'); ok = false;
       }
+      if (!ms.value.trim()) { setError(ms, dict.formErrorRequired || 'Required'); ok = false; }
+
+      return ok;
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (status) status.textContent = '';
-      const invalid = validate();
-      if (invalid) { invalid.focus(); return; }
+      if (!validate()) return;
 
+      const lang = localStorage.getItem(STORAGE_KEY) || 'en';
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      const btn = form.querySelector('[type="submit"]');
+      const suc = form.querySelector('.form-success');
+
+      // Loading state
       btn.disabled = true;
-      btn.textContent = GG.t('sending');
-
-      const controller = window.AbortController ? new AbortController() : null;
-      const timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
+      btn.textContent = dict.formSubmitting || 'Sending…';
 
       fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
-        headers: { 'Accept': 'application/json' },
-        signal: controller ? controller.signal : undefined
+        headers: { 'Accept': 'application/json' }
       })
       .then(function (res) {
-        if (!res.ok) throw new Error('Formspree responded ' + res.status);
-        form.reset();
-        if (suc) {
-          suc.textContent = GG.t('contactSuccess');
-          suc.classList.add('is-visible');
-          setTimeout(function () { suc.classList.remove('is-visible'); }, 8000);
+        if (res.ok) {
+          form.reset();
+          if (suc) {
+            suc.textContent = dict.formSuccess || 'Thank you — message sent!';
+            suc.classList.add('is-visible');
+            setTimeout(function () { suc.classList.remove('is-visible'); }, 8000);
+          }
+          btn.textContent = dict.formSubmit || 'Send enquiry';
+          btn.disabled = false;
+        } else {
+          return res.json().then(function (data) {
+            throw new Error(data && data.error ? data.error : 'Server error');
+          });
         }
       })
       .catch(function (err) {
-        showServerError();
-        console.error('Contact form error:', err);
-      })
-      .then(function () {
-        clearTimeout(timer);
-        btn.textContent = btnLabel;
+        btn.textContent = dict.formSubmit || 'Send enquiry';
         btn.disabled = false;
+        // Show error in the message field's error span as a fallback
+        const msErr = document.getElementById('f-message-error');
+        if (msErr) msErr.textContent = 'Something went wrong — please try again or email directly.';
+        console.error('Formspree error:', err);
       });
     });
   }
@@ -201,7 +255,7 @@
       dot.addEventListener('click', function () {
         if (cards[i]) {
           var targetScroll = cards[i].offsetLeft - (reelsContainer.offsetWidth / 2 - cards[i].offsetWidth / 2);
-          reelsContainer.scrollTo({ left: targetScroll, behavior: GG.scrollBehavior() });
+          reelsContainer.scrollTo({ left: targetScroll, behavior: 'smooth' });
         }
       });
     });
@@ -231,77 +285,52 @@
       if (!link) return;
       const id = link.getAttribute('href');
       if (id === '#' || id === '#top') {
-        if (id === '#top') focusTarget(document.getElementById('top'));
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: GG.scrollBehavior() });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         clearHash();
         return;
       }
       const tgt = document.querySelector(id);
       if (tgt) {
-        focusTarget(tgt);
-        if (link.classList.contains('skip-link')) return;
         e.preventDefault();
-        const top = tgt.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top - navOffset(top), behavior: GG.scrollBehavior() });
+        const navEl = document.getElementById('nav');
+        const nh = navEl ? navEl.offsetHeight : 0;
+        window.scrollTo({
+          top: tgt.getBoundingClientRect().top + window.scrollY - nh - 20,
+          behavior: 'smooth'
+        });
         clearHash();
       }
     });
-
-    function focusTarget(target) {
-      if (!target) return;
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    }
-
-    // shared.js hides the header while scrolling down past 400px and shows it when scrolling up,
-    // so only leave room for it when the header will still be visible on arrival.
-    function navOffset(targetY) {
-      const navEl = document.getElementById('nav');
-      if (!navEl || (targetY > window.scrollY && targetY > 400)) return 0;
-      return navEl.offsetHeight;
-    }
   }
 
   /* ── Pointer-follow ambient glow (fine pointers only) ── */
   function initPointerGlow() {
     const glow = document.getElementById('bg-glow');
     if (!glow) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
-    if (GG.prefersReducedMotion() || !fine) { glow.style.opacity = '0'; return; }
+    if (reduce || !fine) { glow.style.opacity = '0'; return; }
 
     let tx = window.innerWidth / 2, ty = window.innerHeight * 0.4;
     let cx = tx, cy = ty;
-    let running = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+    }, { passive: true });
 
-    // Animates only while the glow is catching up with the pointer.
-    function step() {
+    (function loop() {
       cx += (tx - cx) * 0.08;
       cy += (ty - cy) * 0.08;
       glow.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
-      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
-        window.requestAnimationFrame(step);
-      } else {
-        running = false;
-      }
-    }
-
-    window.addEventListener('pointermove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      if (!running) {
-        running = true;
-        window.requestAnimationFrame(step);
-      }
-    }, { passive: true });
-
-    glow.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+      window.requestAnimationFrame(loop);
+    })();
   }
 
   /* ── Count-up animation for proof numbers ── */
   function initStatCounters() {
     const nums = document.querySelectorAll('.proof-number');
     if (!nums.length || !('IntersectionObserver' in window)) return;
-    if (GG.prefersReducedMotion()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -333,21 +362,69 @@
   }
 
 
+  /* ── Announcement popup (nZEB Expo Cluj-Napoca 2026) ── */
+  function initPromoPopup() {
+    const popup = document.getElementById('promo-popup');
+    if (!popup) return;
+
+    // Bump this key whenever a new campaign should re-show to past visitors
+    const DISMISS_KEY = 'gg-promo-nzebexpo-2026-10';
+    // Stop showing once the event has passed (after October 25, 2026, RO time)
+    const HIDE_AFTER = Date.UTC(2026, 9, 25, 21, 0, 0); // ~end of Oct 25 in Romania (EET)
+
+    if (Date.now() > HIDE_AFTER) return;
+    try { if (localStorage.getItem(DISMISS_KEY) === '1') return; } catch (e) {}
+
+    let lastFocus = null;
+
+    function open() {
+      lastFocus = document.activeElement;
+      popup.classList.add('is-open');
+      popup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('promo-open');
+      const btn = popup.querySelector('.promo-popup-close');
+      if (btn) btn.focus();
+    }
+    function close() {
+      popup.classList.remove('is-open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('promo-open');
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    // Dismiss via ×, "Maybe later", thumbnail or CTA links
+    popup.querySelectorAll('[data-promo-close]').forEach(function (el) {
+      el.addEventListener('click', close);
+    });
+    // Dismiss by clicking the backdrop (outside the card)
+    popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
+    // Dismiss with Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('is-open')) close();
+    });
+
+    // Gentle delayed entrance
+    window.setTimeout(open, 1100);
+  }
+
+
   /* ── Init everything ── */
   function init() {
-    GG.run([
-      GG.initNav,          // shared: scroll/hide + hamburger
-      GG.initReveal,       // shared: IntersectionObserver reveal
-      GG.initFooterYear,
-      GG.initLangSwitch,   // shared: redirect to the other language page
-      initNavHighlight,    // home-only: active link on scroll
-      initForm,
-      initCreatorTabs,
-      initReelsCarousel,
-      initSmoothScroll,
-      initPointerGlow,     // ambient accent glow
-      initStatCounters     // proof numbers count-up
-    ]);
+    initI18n();
+    GG.initNav();          // shared: scroll/hide + hamburger
+    initNavHighlight();    // home-only: active link on scroll
+    initForm();
+    initCreatorTabs();
+    initReelsCarousel();
+    GG.initReveal();       // shared: IntersectionObserver reveal
+    initSmoothScroll();
+    initPointerGlow();     // ambient accent glow
+    initStatCounters();    // proof numbers count-up
+    initPromoPopup();      // announcement popup (show-once, dismissible)
+    // Note: lang switch is handled by i18n (applyTranslations sets up buttons),
+    // but redirect behaviour comes from shared.js
+    GG.initLangSwitch();
   }
 
   if (document.readyState === 'loading') {

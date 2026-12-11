@@ -15,11 +15,6 @@
     var emailErr   = nlForm.querySelector('.form-error');
     var cInput     = nlForm.querySelector('[name="gdpr_consent"]');
     var cErr       = nlForm.querySelector('.consent-error');
-    var btn        = nlForm.querySelector('button[type="submit"]');
-    var btnLabel   = btn ? btn.textContent : '';
-    var suc        = nlForm.querySelector('.form-success');
-
-    if (!emailInput || !cInput || !window.fetch || !window.FormData) return;
 
     if (cInput && cErr) {
       cInput.addEventListener('change', function () {
@@ -27,75 +22,62 @@
       });
     }
 
-    function done() {
-      if (btn) { btn.textContent = btnLabel; btn.disabled = false; }
-    }
-
     nlForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var invalid = null;
+      var valid = true;
 
       if (emailErr) { emailErr.textContent = ''; }
-      if (emailInput) { emailInput.classList.remove('is-invalid'); emailInput.removeAttribute('aria-invalid'); }
+      if (emailInput) { emailInput.classList.remove('is-invalid'); }
       if (cErr) { cErr.classList.remove('is-visible'); }
 
       var email = emailInput ? emailInput.value.trim() : '';
-      if (!GG.isEmail(email)) {
-        invalid = emailInput;
-        if (emailInput) { emailInput.classList.add('is-invalid'); emailInput.setAttribute('aria-invalid', 'true'); }
-        if (emailErr) { emailErr.textContent = GG.t('email'); }
+      if (!email || email.indexOf('@') === -1) {
+        valid = false;
+        if (emailInput) { emailInput.classList.add('is-invalid'); }
+        if (emailErr) { emailErr.textContent = 'Please enter a valid email address.'; }
       }
       if (!cInput || !cInput.checked) {
-        invalid = invalid || cInput;
-        if (cErr) {
-          // Re-set the text so screen readers announce the alert.
-          cErr.textContent = GG.t('consent');
-          cErr.classList.add('is-visible');
-        }
+        valid = false;
+        if (cErr) { cErr.classList.add('is-visible'); }
       }
-      if (invalid) { if (invalid.focus) invalid.focus(); return; }
+      if (!valid) { return; }
 
-      if (btn) { btn.disabled = true; btn.textContent = GG.t('sending'); }
-
-      var controller = window.AbortController ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+      var btn = nlForm.querySelector('button[type="submit"]');
+      var suc = nlForm.querySelector('.form-success');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
 
       fetch(nlForm.action, {
         method: 'POST',
         body: new FormData(nlForm),
-        headers: { Accept: 'application/json' },
-        signal: controller ? controller.signal : undefined
+        headers: { Accept: 'application/json' }
       })
         .then(function (res) {
-          if (!res.ok) { throw new Error('Formspree responded ' + res.status); }
-          nlForm.reset();
-          if (suc) {
-            suc.textContent = GG.t('newsletterSuccess');
-            suc.classList.add('is-visible');
-            setTimeout(function () { suc.classList.remove('is-visible'); }, 6000);
+          if (res.ok) {
+            nlForm.reset();
+            if (suc) {
+              suc.textContent = 'Thank you \u2014 you\u2019re subscribed!';
+              suc.classList.add('is-visible');
+              setTimeout(function () { suc.classList.remove('is-visible'); }, 6000);
+            }
+          } else {
+            throw new Error();
           }
+          if (btn) { btn.textContent = 'Subscribe'; btn.disabled = false; }
         })
-        .catch(function (err) {
-          if (emailErr) { emailErr.textContent = GG.t('newsletterError'); }
-          console.error('Newsletter form error:', err);
-        })
-        .then(function () {
-          clearTimeout(timer);
-          done();
+        .catch(function () {
+          if (emailErr) { emailErr.textContent = 'Something went wrong \u2014 please try again.'; }
+          if (btn) { btn.textContent = 'Subscribe'; btn.disabled = false; }
         });
     });
-    nlForm.noValidate = true;
   }
 
   /* ── Init ── */
   function init() {
-    GG.run([
-      GG.initNav,
-      GG.initLangSwitch,
-      function () { GG.initReveal({ threshold: 0.06 }); },
-      GG.initFooterYear,
-      initBlogNewsletter
-    ]);
+    GG.initNav();
+    GG.initLangSwitch();
+    GG.initReveal({ threshold: 0.06 });
+    GG.initFooterYear();
+    initBlogNewsletter();
   }
 
   if (document.readyState === 'loading') {
