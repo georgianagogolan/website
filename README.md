@@ -41,6 +41,7 @@ node tools/build.mjs            # build into _site/
 node tools/test-links.mjs       # links, anchors, sitemap
 python3 tools/site_audit.py     # security, accessibility, no internal files in _site/
 node tools/test-site.mjs        # browser tests (new design only)
+node tools/check-article.mjs <slug> [approved.txt]   # one article: original unchanged, EN/RO match, registered
 ```
 
 On Windows, use `python` and set `CHROME_PATH` to `chrome.exe` first.

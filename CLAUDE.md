@@ -9,6 +9,7 @@ Read `docs/branching.md` before any branch work and `docs/romarg-release.md` bef
 - Merging into `main` and uploading to Romarg each need their own explicit approval. "I like it" is not approval.
 - Never change DNS, hosting, FTP credentials or files on the server without explicit approval, and never delete server files.
 - Keep English and Romanian pages in step, and update `sitemap.xml` and `llms.txt` with new pages.
+- New or changed journal articles: use the `new-article` skill. The author's original text stays word for word.
 - Run the build and all checks listed in `README.md` before pushing.
 - New internal files belong in `tools/` or `docs/`, so they are never published.
 - This repository is public: no passwords, private email addresses or other personal data in files or commits.
