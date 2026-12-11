@@ -956,8 +956,9 @@ h1.hero-name {
   padding: 24px;
 }
 .pm-item:hover .pm-overlay { opacity: 1; }
-.pm-overlay h4 {
+.pm-overlay h3 {
   font-weight: 600;
+  letter-spacing: 0;
   font-size: 1.15rem;
   color: var(--cream);
   margin-bottom: 0;
@@ -1575,7 +1576,7 @@ h1.hero-name {
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.1em;
-  color: var(--stone);
+  color: var(--cream-light);
   white-space: nowrap;
   padding: 0 32px;
   border-right: 1px solid rgba(240, 235, 227, 0.08);

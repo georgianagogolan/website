@@ -41,3 +41,16 @@
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
 </IfModule>
 
+# Own "page not found" page
+ErrorDocument 404 /404.html
+
+# No folder listings
+Options -Indexes
+
+# Security headers. HTTPS redirect, HSTS and www redirect are set in Cloudflare (docs/cloudflare.md).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>

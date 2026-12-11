@@ -19,7 +19,7 @@ Source of Georgiana Gogolan's website: plain HTML, CSS and JavaScript in English
 The preview shows whichever of `preview` or `release/*` was pushed last.
 Open [`/version.txt`](https://georgianagogolan.github.io/website/version.txt) there to see which one.
 
-More: [how we work with branches](docs/branching.md) · [releasing to Romarg](docs/romarg-release.md)
+More: [how we work with branches](docs/branching.md) · [releasing to Romarg](docs/romarg-release.md) · [Cloudflare settings](docs/cloudflare.md)
 
 ## Folders
 
