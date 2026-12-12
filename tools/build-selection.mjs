@@ -299,6 +299,7 @@ function header(lang, paths) {
     <div class="sel-header__right">
       <a class="sel-dolcevita" href="${L.journal}"><img src="/assets/logo/logo-dolce-vita.webp" alt="Designing La Dolce Vita" width="718" height="310"></a>
       <div class="sel-lang" role="group" aria-label="${esc(u.language)}">${langLinks}</div>
+      <a class="sel-contact" href="${L.contact}">${esc(u.contact)}</a>
     </div>
   </div>
   ${mega(lang)}

@@ -333,6 +333,59 @@
   }
 
 
+  /* ── Project photos: open large, with previous/next (without JavaScript the link opens the photo itself) ── */
+  function initProjectViewer() {
+    const tiles = Array.from(document.querySelectorAll('a.pm-item'));
+    if (!tiles.length || !window.HTMLDialogElement) return;
+    const ro = document.documentElement.lang === 'ro';
+    const icon = function (d) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+    };
+    const dlg = document.createElement('dialog');
+    dlg.className = 'pm-viewer';
+    dlg.setAttribute('aria-label', ro ? 'Fotografie proiect' : 'Project photo');
+    dlg.innerHTML =
+      '<button type="button" class="pm-viewer-close" aria-label="' + (ro ? 'Închide' : 'Close') + '">' + icon('M5 5l14 14M19 5L5 19') + '</button>' +
+      '<img alt="">' +
+      '<div class="pm-viewer-bar">' +
+        '<button type="button" class="pm-viewer-prev" aria-label="' + (ro ? 'Proiectul anterior' : 'Previous project') + '">' + icon('M15 5l-7 7 7 7') + '</button>' +
+        '<div class="pm-viewer-text" aria-live="polite"><p class="pm-viewer-title"></p><p class="pm-viewer-meta"></p></div>' +
+        '<button type="button" class="pm-viewer-next" aria-label="' + (ro ? 'Proiectul următor' : 'Next project') + '">' + icon('M9 5l7 7-7 7') + '</button>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    const img = dlg.querySelector('img');
+    let current = 0;
+
+    function show(i) {
+      current = (i + tiles.length) % tiles.length;
+      const tile = tiles[current];
+      img.src = tile.href;
+      img.alt = tile.querySelector('img').alt;
+      dlg.querySelector('.pm-viewer-title').textContent = tile.querySelector('h3').textContent;
+      dlg.querySelector('.pm-viewer-meta').textContent = tile.querySelector('.pm-overlay span').textContent;
+    }
+
+    tiles.forEach(function (tile, i) {
+      tile.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        dlg.showModal();
+        document.documentElement.style.overflow = 'hidden';
+      });
+    });
+    dlg.querySelector('.pm-viewer-prev').addEventListener('click', function () { show(current - 1); });
+    dlg.querySelector('.pm-viewer-next').addEventListener('click', function () { show(current + 1); });
+    dlg.querySelector('.pm-viewer-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === img || e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    // The browser returns focus to the photo that was opened.
+    dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  }
+
   /* ── Init everything ── */
   function init() {
     GG.run([
@@ -346,6 +399,7 @@
       initReelsCarousel,
       initSmoothScroll,
       initPointerGlow,     // ambient accent glow
+      initProjectViewer,   // project photos, opened large
       initStatCounters     // proof numbers count-up
     ]);
   }
