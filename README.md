@@ -30,7 +30,14 @@ More: [how we work with branches](docs/branching.md) · [releasing to Romarg](do
 | `privacy-policy/` | Privacy policy |
 | `assets/`, `css/`, `js/` | Images, fonts, styles, scripts |
 | `selection-data/` | Shop products and categories (`preview` only until the shop is live) |
+| `tools/layout.mjs` | **Header, phone menu and footer of every page**, both languages. Change them only here |
 | `tools/`, `docs/`, `.github/` | Build, tests, documentation. **Never published** |
+
+## Header and footer
+
+Pages contain only `<!-- site:header -->` and `<!-- site:footer -->`. The build replaces them with the parts from `tools/layout.mjs`,
+with the right links and language for each page, and stops if a page is missing one. Opening a source file directly in the browser
+therefore shows it without menu and footer; look at the built site in `_site/` instead.
 
 ## Build and test
 

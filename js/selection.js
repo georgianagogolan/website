@@ -1,9 +1,9 @@
-/* The Selection: header menus, filters, grid density, gallery counter, outbound click tracking. */
+/* The Selection: filters, grid density, gallery counter, outbound click tracking.
+   The header, phone menu, search and footer come from shared.js, as on every other page. */
 (function () {
   'use strict';
 
   var d = document;
-  var desktop = window.matchMedia('(min-width: 1024px)');
   var FOCUSABLE = 'a[href], button:not([disabled]), summary, input, select, textarea, [tabindex]:not([tabindex="-1"])';
   var i18n = {};
 
@@ -35,7 +35,7 @@
 
   function lockScroll(on) { d.body.classList.toggle('sel-locked', on); }
 
-  /* Opens a modal panel (drawer / filter sheet) with Esc, focus trap and focus return. */
+  /* Opens a modal panel (filter sheet) with Esc, focus trap and focus return. */
   function modal(panel, opener, closers, scrim) {
     function onKey(e) {
       if (e.key === 'Escape') { close(); return; }
@@ -62,63 +62,6 @@
     opener.addEventListener('click', function () { panel.hidden ? open() : close(); });
     closers.forEach(function (c) { if (c) c.addEventListener('click', function () { close(); }); });
     return { open: open, close: close };
-  }
-
-  function initMega() {
-    var header = d.getElementById('sel-header');
-    var trigger = d.querySelector('.sel-nav__trigger');
-    var mega = d.getElementById('sel-mega');
-    if (!header || !trigger || !mega) return;
-    var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
-    var timer;
-    // A click "pins" the menu so it no longer closes on mouse-out (hover-open then click must not close it).
-    var pinned = false;
-
-    function open() { clearTimeout(timer); mega.hidden = false; trigger.setAttribute('aria-expanded', 'true'); }
-    function close(returnFocus) {
-      clearTimeout(timer);
-      pinned = false;
-      if (mega.hidden) return;
-      mega.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
-      if (returnFocus) trigger.focus();
-    }
-
-    trigger.addEventListener('click', function () {
-      if (mega.hidden) { open(); pinned = true; }
-      else if (!pinned) { clearTimeout(timer); pinned = true; }
-      else close();
-    });
-    [trigger, mega].forEach(function (el) {
-      el.addEventListener('mouseenter', function () {
-        if (!hover.matches) return;
-        clearTimeout(timer);
-        timer = setTimeout(open, 120);
-      });
-      el.addEventListener('mouseleave', function () {
-        if (!hover.matches || pinned) return;
-        clearTimeout(timer);
-        timer = setTimeout(close, 250);
-      });
-    });
-    d.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !mega.hidden) close(true);
-    });
-    d.addEventListener('click', function (e) {
-      if (!mega.hidden && !header.contains(e.target)) close();
-    });
-    header.addEventListener('focusout', function (e) {
-      if (!mega.hidden && e.relatedTarget && !header.contains(e.relatedTarget)) close();
-    });
-    desktop.addEventListener('change', function () { close(); });
-  }
-
-  function initDrawer() {
-    var burger = d.querySelector('.sel-burger');
-    var drawer = d.getElementById('sel-drawer');
-    if (!burger || !drawer) return;
-    var m = modal(drawer, burger, [drawer.querySelector('.sel-drawer__close')]);
-    desktop.addEventListener('change', function (e) { if (e.matches) m.close(true); });
   }
 
   function sizeGridImages(grid) {
@@ -305,33 +248,8 @@
     } catch (err) { /* tracking must never block the link */ }
   }
 
-  /* Same behaviour as the main site nav: blur once scrolled, hide on scroll down, reappear on scroll up. */
-  function initHeaderScroll() {
-    var header = d.getElementById('sel-header');
-    if (!header) return;
-    var last = window.scrollY;
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var y = window.scrollY;
-      var mega = d.getElementById('sel-mega');
-      var menuOpen = d.body.classList.contains('sel-locked') || (mega && !mega.hidden);
-      header.classList.toggle('is-scrolled', y > 60);
-      var hide = y > 400 && y > last && !menuOpen;
-      header.classList.toggle('is-hidden', hide);
-      d.body.classList.toggle('sel-header-hidden', hide);
-      last = y;
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  }
-
   function init() {
-    initHeaderScroll();
-    initMega();
-    initDrawer();
+    GG.run([GG.initNav, GG.initLangSwitch, GG.initFooterYear]);
     initShop();
     initGridImages();
     initGallery();

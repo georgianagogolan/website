@@ -87,7 +87,7 @@
     margin-bottom: var(--s3);
   }
   .jcard-tag {
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -97,7 +97,7 @@
     padding: 0.3em 0.7em;
     border-radius: 100px;
   }
-  .jcard-date { font-size: 0.72rem; color: var(--cream-mid); }
+  .jcard-date { font-size: 0.75rem; color: var(--cream-mid); }
   .jcard h3 {
     font-family: var(--font-serif);
     font-weight: 500;
@@ -269,7 +269,7 @@
   .single-post-wrap .agenda-slot-time { color: var(--accent); }
 
   .agenda-day { margin: var(--s8) 0 var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid rgba(240,235,227,0.12); }
-  .agenda-day-label { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  .agenda-day-label { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
   .agenda-day h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 700; margin: 0 0 4px; color: var(--cream); line-height: 1.25; }
   .agenda-day-location { font-size: 0.82rem; color: var(--accent); margin: 0; }
 
