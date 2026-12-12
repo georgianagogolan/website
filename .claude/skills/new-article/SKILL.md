@@ -67,7 +67,7 @@ Copy the newest article on the working branch, English and Romanian, and replace
 - `data-lang-ro`, hero, label, date, text, photos with their real width and height
 - "Also read" link, the two related cards, and the hidden newsletter `source` field (`<slug>`, Romanian `<slug>-ro`)
 
-Titles, descriptions and alt text are the only words you write yourself. Use facts from the article, and show them to the owner in step 8. Menu, footer, newsletter and styles stay as they are; use existing classes only.
+Titles, descriptions and alt text are the only words you write yourself. Use facts from the article, and show them to the owner in step 8. Keep the two lines `<!-- site:header -->` and `<!-- site:footer -->`: the build puts the shared menu and footer there. Newsletter and styles stay as they are; use existing classes only.
 
 **Done when** searching both files for the copied article's slug, brand and date finds only deliberate links.
 

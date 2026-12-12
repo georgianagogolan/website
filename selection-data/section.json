@@ -101,36 +101,9 @@
     }
   ],
 
-  "links": {
-    "en": {
-      "home": "/", "about": "/#about", "work": "/#work", "collab": "/#proof", "contact": "/#contact",
-      "journal": "/designingladolcevita/", "privacy": "/privacy-policy/"
-    },
-    "ro": {
-      "home": "/ro/", "about": "/ro/#about", "work": "/ro/#work", "collab": "/ro/#proof", "contact": "/ro/#contact",
-      "journal": "/ro/designingladolcevita/", "privacy": "/ro/privacy-policy/"
-    }
-  },
-
-  "social": [
-    { "name": "Instagram", "url": "https://www.instagram.com/arh.georgianagogolan/" },
-    { "name": "YouTube", "url": "https://www.youtube.com/@georgianagogolan" },
-    { "name": "LinkedIn", "url": "https://ro.linkedin.com/in/georgiana-gogolan-345bb8243" }
-  ],
-
   "ui": {
     "en": {
-      "skip": "Skip to content",
-      "menu": "Menu",
       "close": "Close",
-      "primaryNav": "Primary navigation",
-      "language": "Language",
-      "journal": "La Dolce Vita",
-      "journalFull": "Designing La Dolce Vita",
-      "work": "Projects",
-      "collab": "Collaborations",
-      "about": "About",
-      "contact": "Contact",
       "viewAt": "View at {brand}",
       "opensNewTab": "(opens in a new tab)",
       "whyChose": "Why I chose it",
@@ -160,14 +133,10 @@
       "noResults": "No pieces match these filters yet.",
       "home": "Home",
       "viewAll": "View all pieces",
-      "viewCategory": "View all",
       "collections": "Collections",
       "breadcrumb": "Breadcrumb",
       "photos": "Photos",
-      "follow": "Follow",
       "info": "Information",
-      "privacy": "Privacy Policy",
-      "rights": "All rights reserved.",
       "selectedBy": "Selected by Georgiana Gogolan",
       "activeFilters": "Active filters",
       "removeFilter": "Remove filter: {name}",
@@ -176,17 +145,7 @@
       "photo": "Photo"
     },
     "ro": {
-      "skip": "Sari la conținut",
-      "menu": "Meniu",
       "close": "Închide",
-      "primaryNav": "Navigare principală",
-      "language": "Limbă",
-      "journal": "La Dolce Vita",
-      "journalFull": "Designing La Dolce Vita",
-      "work": "Proiecte",
-      "collab": "Colaborări",
-      "about": "Despre",
-      "contact": "Contact",
       "viewAt": "Vezi la {brand}",
       "opensNewTab": "(se deschide într-o filă nouă)",
       "whyChose": "De ce am ales-o",
@@ -216,14 +175,10 @@
       "noResults": "Încă nu există piese pentru aceste filtre.",
       "home": "Acasă",
       "viewAll": "Vezi toate piesele",
-      "viewCategory": "Vezi tot",
       "collections": "Colecții",
       "breadcrumb": "Navigare",
       "photos": "Fotografii",
-      "follow": "Urmărește",
       "info": "Informații",
-      "privacy": "Politica de confidențialitate",
-      "rights": "Toate drepturile rezervate.",
       "selectedBy": "Selectate de Georgiana Gogolan",
       "activeFilters": "Filtre active",
       "removeFilter": "Elimină filtrul: {name}",

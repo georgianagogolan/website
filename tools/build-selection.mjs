@@ -5,12 +5,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { webpSize } from './webp-size.mjs';
+import { header, footer, relativize } from './layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'selection-data');
 const MANIFEST = path.join(DATA, '.generated.json');
 const LANGS = ['en', 'ro'];
-const YEAR = new Date().getFullYear();
 
 const errors = [];
 const warnings = [];
@@ -28,7 +28,7 @@ products.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.slug.localeComp
 const catById = Object.fromEntries(cfg.categories.map((c) => [c.id, c]));
 const colById = Object.fromEntries(cfg.collections.map((c) => [c.id, c]));
 const NAV = available(products);
-const ASSET_V = hashFiles(['css/fonts.css', 'css/selection.css', 'js/selection.js']);
+const ASSET_V = hashFiles(['css/fonts.css', 'css/style.css', 'css/selection.css', 'js/shared.js', 'js/selection.js']);
 const CARD_SIZES = '(min-width: 900px) 33vw, 50vw';
 
 /* ── helpers ─────────────────────────────────────────── */
@@ -260,173 +260,67 @@ function head({ lang, title, description, paths, image, ogType = 'website', ld }
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${abs('/' + img.src)}">
   <link rel="stylesheet" href="/css/fonts.css?v=${ASSET_V}">
+  <link rel="stylesheet" href="/css/style.css?v=${ASSET_V}">
   <link rel="stylesheet" href="/css/selection.css?v=${ASSET_V}">
   <link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg">
   <link rel="icon" sizes="any" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/logo/favicon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/js/shared.js?v=${ASSET_V}" defer></script>
   <script src="/js/selection.js?v=${ASSET_V}" defer></script>
   <script type="application/ld+json">${jsonLd(ld)}</script>
   ${cfg.analyticsHead || ''}
 </head>`;
 }
 
-function header(lang, paths) {
-  const u = ui(lang);
-  const L = cfg.links[lang];
-  const other = otherLang(lang);
-  const langLinks = LANGS.map((l) =>
-    l === lang
-      ? `<a href="${paths[l]}" aria-current="page" lang="${l}">${l.toUpperCase()}</a>`
-      : `<a href="${paths[l]}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>');
-
-  return `
-<a class="sel-skip" href="#main">${esc(u.skip)}</a>
-<header class="sel-header" id="sel-header">
-  <div class="sel-header__bar">
-    <div class="sel-header__left">
-      <button class="sel-burger" type="button" aria-expanded="false" aria-controls="sel-drawer" aria-label="${esc(u.menu)}"><span></span><span></span></button>
-      <nav class="sel-nav" aria-label="${esc(u.primaryNav)}">
-        <ul>
-          <li><a href="${L.about}">${esc(u.about)}</a></li>
-          <li><a href="${L.work}">${esc(u.work)}</a></li>
-          <li><a href="${L.collab}">${esc(u.collab)}</a></li>
-          <li><button class="sel-nav__trigger" type="button" aria-expanded="false" aria-controls="sel-mega">${esc(t(cfg.name, lang))}</button></li>
-        </ul>
-      </nav>
-    </div>
-    <a class="sel-wordmark" href="${L.home}"><img src="/assets/logo/logo-gg-monogram.webp" alt="Georgiana Gogolan" width="245" height="467"></a>
-    <div class="sel-header__right">
-      <a class="sel-dolcevita" href="${L.journal}"><img src="/assets/logo/logo-dolce-vita.webp" alt="Designing La Dolce Vita" width="718" height="310"></a>
-      <div class="sel-lang" role="group" aria-label="${esc(u.language)}">${langLinks}</div>
-      <a class="sel-contact" href="${L.contact}">${esc(u.contact)}</a>
-    </div>
-  </div>
-  ${mega(lang)}
-</header>
-${drawer(lang, paths, other)}`;
-}
-
-function mega(lang) {
-  const u = ui(lang);
-  const cols = NAV.categories.map((c) => {
-    const href = categoryPath(c, lang);
-    return `
-      <div class="sel-mega__col">
-        <a class="sel-mega__media" href="${href}" tabindex="-1" aria-hidden="true">${media({ ...c.image }, lang, { sizes: '20vw', decorative: true })}</a>
-        <a class="sel-mega__title" href="${href}">${esc(t(c.name, lang))}</a>
-        <ul>${c.subcategories.map((s) => `<li><a href="${subPath(c, s, lang)}">${esc(t(s.name, lang))}</a></li>`).join('')}</ul>
-      </div>`;
-  }).join('');
-  return `
-  <div class="sel-mega" id="sel-mega" hidden>
-    <div class="sel-mega__inner">${cols}
-      <div class="sel-mega__col">
-        <a class="sel-mega__media" href="${base(lang)}" tabindex="-1" aria-hidden="true">${media({ ...collectionsImage() }, lang, { sizes: '20vw', decorative: true })}</a>
-        <p class="sel-mega__title">${esc(u.collections)}</p>
-        <ul>${NAV.collections.map((c) => `<li><a href="${collectionPath(c, lang)}">${esc(t(c.name, lang))}</a></li>`).join('')}</ul>
-      </div>
-    </div>
-  </div>`;
-}
-
 function collectionsImage() {
   return cfg.collectionsImage || cfg.collections[0]?.image;
 }
 
-function drawer(lang, paths) {
-  const u = ui(lang);
-  const L = cfg.links[lang];
-  const cats = NAV.categories.map((c) => `
-        <details class="sel-drawer__sub">
-          <summary>${esc(t(c.name, lang))}</summary>
-          <ul>
-            <li><a href="${categoryPath(c, lang)}">${esc(u.viewCategory)}</a></li>
-            ${c.subcategories.map((s) => `<li><a href="${subPath(c, s, lang)}">${esc(t(s.name, lang))}</a></li>`).join('')}
-          </ul>
-        </details>`).join('');
-  return `
-<div class="sel-drawer" id="sel-drawer" role="dialog" aria-modal="true" aria-label="${esc(u.menu)}" hidden>
-  <div class="sel-drawer__top">
-    <span class="sel-wordmark sel-wordmark--sm"><img src="/assets/logo/logo-gg-monogram.webp" alt="" width="245" height="467"></span>
-    <button class="sel-drawer__close" type="button" aria-label="${esc(u.close)}"><span aria-hidden="true">×</span></button>
-  </div>
-  <nav class="sel-drawer__nav" aria-label="${esc(u.primaryNav)}">
-    <a class="sel-drawer__link" href="${L.about}">${esc(u.about)}</a>
-    <a class="sel-drawer__link" href="${L.work}">${esc(u.work)}</a>
-    <a class="sel-drawer__link" href="${L.collab}">${esc(u.collab)}</a>
-    <details class="sel-drawer__group" open>
+// The header and footer are the same as on every other page (tools/layout.mjs). The shop adds two things:
+// its categories in the phone menu, and a block with categories and collections above the footer.
+const categoryLinks = (lang) => [
+  `<a href="${base(lang)}">${esc(ui(lang).allPieces)}</a>`,
+  ...NAV.categories.map((c) => `<a href="${categoryPath(c, lang)}">${esc(t(c.name, lang))}</a>`),
+];
+const collectionLinks = (lang) => NAV.collections.map((c) => `<a href="${collectionPath(c, lang)}">${esc(t(c.name, lang))}</a>`);
+
+function shopMenu(lang) {
+  return `<details class="mobile-menu-group" open>
       <summary>${esc(t(cfg.name, lang))}</summary>
-      <div class="sel-drawer__panel">
-        <a class="sel-drawer__all" href="${base(lang)}">${esc(u.allPieces)}</a>
-        ${cats}
-        <p class="sel-label sel-drawer__label">${esc(u.collections)}</p>
-        <ul class="sel-drawer__cols">${NAV.collections.map((c) => `<li><a href="${collectionPath(c, lang)}">${esc(t(c.name, lang))}</a></li>`).join('')}</ul>
-      </div>
-    </details>
-    <a class="sel-drawer__link" href="${L.contact}">${esc(u.contact)}</a>
-    <a class="sel-drawer__link sel-drawer__dolcevita" href="${L.journal}"><img src="/assets/logo/logo-dolce-vita.webp" alt="${esc(u.journalFull)}" width="718" height="310" loading="lazy"></a>
-  </nav>
-  <div class="sel-drawer__foot">
-    <div class="sel-lang" role="group" aria-label="${esc(u.language)}">${LANGS.map((l) => l === lang
-      ? `<a href="${paths[l]}" aria-current="page" lang="${l}">${l.toUpperCase()}</a>`
-      : `<a href="${paths[l]}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>')}</div>
-    <ul class="sel-drawer__social">${cfg.social.map((s) => `<li><a href="${s.url}" target="_blank" rel="me noopener">${esc(s.name)}</a></li>`).join('')}</ul>
-  </div>
-</div>`;
+      ${[...categoryLinks(lang), ...collectionLinks(lang)].join('\n      ')}
+    </details>`;
 }
 
-function footer(lang, paths) {
+function shopLinks(lang) {
   const u = ui(lang);
-  const L = cfg.links[lang];
+  const list = (links) => `<ul>${links.map((a) => `<li>${a}</li>`).join('')}</ul>`;
   return `
-<footer class="sel-footer">
-  <p class="sel-footer__note"><span class="sel-dot" aria-hidden="true"></span>${esc(u.partnershipNote)}</p>
-  <div class="sel-footer__cols">
+<section class="sel-links" aria-label="${esc(t(cfg.name, lang))}">
+  <p class="sel-links__note"><span class="sel-dot" aria-hidden="true"></span>${esc(u.partnershipNote)}</p>
+  <div class="sel-links__cols">
     <div>
       <p class="sel-label">${esc(t(cfg.name, lang))}</p>
-      <ul>
-        <li><a href="${base(lang)}">${esc(u.allPieces)}</a></li>
-        ${NAV.categories.map((c) => `<li><a href="${categoryPath(c, lang)}">${esc(t(c.name, lang))}</a></li>`).join('')}
-      </ul>
+      ${list(categoryLinks(lang))}
     </div>
     <div>
       <p class="sel-label">${esc(u.collections)}</p>
-      <ul>${NAV.collections.map((c) => `<li><a href="${collectionPath(c, lang)}">${esc(t(c.name, lang))}</a></li>`).join('')}</ul>
-    </div>
-    <div>
-      <p class="sel-label">Georgiana</p>
-      <ul>
-        <li><a href="${L.about}">${esc(u.about)}</a></li>
-        <li><a href="${L.work}">${esc(u.work)}</a></li>
-        <li><a href="${L.collab}">${esc(u.collab)}</a></li>
-        <li><a href="${L.journal}">${esc(u.journalFull)}</a></li>
-        <li><a href="${L.contact}">${esc(u.contact)}</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="sel-label">${esc(u.follow)}</p>
-      <ul>${cfg.social.map((s) => `<li><a href="${s.url}" target="_blank" rel="me noopener">${esc(s.name)}</a></li>`).join('')}</ul>
+      ${list(collectionLinks(lang))}
     </div>
   </div>
-  <div class="sel-footer__base">
-    <span>&copy; ${YEAR} Georgiana Gogolan. ${esc(u.rights)}</span>
-    <a href="${L.privacy}">${esc(u.privacy)}</a>
-    <span class="sel-lang">${LANGS.map((l) => l === lang
-      ? `<a href="${paths[l]}" aria-current="page" lang="${l}">${l.toUpperCase()}</a>`
-      : `<a href="${paths[l]}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>')}</span>
-  </div>
-</footer>`;
+</section>`;
 }
 
 function page(opts, main) {
   return `${head(opts)}
-<body class="${opts.bodyClass || 'sel'}">
-${header(opts.lang, opts.paths)}
+<body class="${opts.bodyClass || 'sel'}" data-lang-current="${opts.lang}" data-lang-en="${opts.paths.en}" data-lang-ro="${opts.paths.ro}">
+  ${header({ lang: opts.lang, url: opts.paths[opts.lang], shopMenu: shopMenu(opts.lang) })}
+
 <main id="main" tabindex="-1">
 ${main}
 </main>
-${footer(opts.lang, opts.paths)}
+${shopLinks(opts.lang)}
+  ${footer({ lang: opts.lang })}
 </body>
 </html>
 `;
@@ -818,23 +712,6 @@ previous.filter((p) => !outputs.has(p)).forEach((urlPath) => {
     dir = path.dirname(dir);
   }
 });
-
-// Root-relative links -> page-relative, so the site works under any base path (e.g. user.github.io/repo/).
-function relUrl(from, url) {
-  const [, p, rest] = url.match(/^([^?#]*)(.*)$/);
-  let r = path.posix.relative(from, p);
-  if (r && p.endsWith('/')) r += '/';
-  return (r || './') + rest;
-}
-function relativize(html, from) {
-  const fix = (url) => (url.startsWith('/') && !url.startsWith('//') ? relUrl(from, url) : url);
-  return html
-    .replace(/\b(href|src)="([^"]*)"/g, (_, attr, url) => `${attr}="${fix(url)}"`)
-    .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.split(',').map((part) => {
-      const [url, ...descriptor] = part.trim().split(/\s+/);
-      return [fix(url), ...descriptor].join(' ');
-    }).join(', ')}"`);
-}
 
 for (const [urlPath, html] of outputs) {
   fs.mkdirSync(path.dirname(toFile(urlPath)), { recursive: true });

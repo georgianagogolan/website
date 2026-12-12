@@ -230,17 +230,16 @@ await section('pages', async () => {
   for (const u of pages) {
     await go(u);
     // Wait for async work: menu.json fetch (mega menu) and scroll-reveal of the first screen.
-    await waitFor(`(document.body.classList.contains('sel') || location.pathname.includes('privacy') || !!document.querySelector('.nav-mega'))
+    await waitFor(`(location.pathname.includes('privacy') || !!document.querySelector('.nav-mega'))
       && [...document.querySelectorAll('.rv')].every((e) => { const r = e.getBoundingClientRect(); return !(r.top < innerHeight && r.bottom > 0 && r.width > 0) || e.classList.contains('is-visible'); })`, 4000);
     const info = await evaluate(`(async () => {
       const inView = [...document.querySelectorAll('.rv')].filter((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width > 0; });
       return {
         h1: !!document.querySelector('h1'),
         hiddenRv: inView.filter((e) => getComputedStyle(e).opacity === '0' && !e.classList.contains('is-visible')).length,
-        sel: document.body.classList.contains('sel'),
         search: !!document.querySelector('.nav-search'),
-        mega: !!document.querySelector('.nav-mega, #sel-mega'),
-        burger: !!document.querySelector('#nav-hamburger, .sel-burger'),
+        mega: !!document.querySelector('.nav-mega'),
+        burger: !!document.querySelector('#nav-hamburger'),
         year: [...document.querySelectorAll('.footer-copy')].every((e) => e.textContent.includes(String(new Date().getFullYear()))),
         brokenImgs: [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy' && i.getBoundingClientRect().width > 0).map((i) => i.currentSrc || i.src),
       };
@@ -250,7 +249,7 @@ await section('pages', async () => {
     if (log.bad.length) issues.push('failed requests: ' + [...new Set(log.bad)].join(', '));
     if (!info.h1) issues.push('no <h1>');
     if (info.hiddenRv) issues.push(`${info.hiddenRv} visible-area .rv elements still hidden`);
-    if (!info.sel && !info.search) issues.push('no search button');
+    if (!info.search) issues.push('no search button');
     if (!info.mega && !u.includes('privacy')) issues.push('no Selection mega menu');
     if (!info.burger) issues.push('no burger button');
     if (!info.year) issues.push('footer year not current');
@@ -427,10 +426,15 @@ await section('selection', async () => {
     check('selection', after !== before, `view toggle changes the grid (${before} -> ${after} columns)`);
   }
   await scrollTop();
-  await click('.sel-nav__trigger');
-  check('selection', await waitFor(`!document.getElementById('sel-mega').hidden`), 'Selection menu opens on click');
+  check('selection', await waitFor(`!!document.querySelector('[aria-controls=nav-mega]')`), 'shop has the shared header with the Selection menu');
+  await evaluate(`document.querySelector('[aria-controls=nav-mega]').focus()`);
+  check('selection', await waitFor(`!document.getElementById('nav-mega').hidden`), 'Selection menu opens');
   await key('Escape');
-  check('selection', await evaluate(`document.getElementById('sel-mega').hidden`), 'Selection menu closes on Escape');
+  check('selection', await evaluate(`document.getElementById('nav-mega').hidden`), 'Selection menu closes on Escape');
+  await evaluate('document.activeElement.blur(); window.scrollTo({ top: document.querySelector("#sel-shop").offsetTop + 600, behavior: "instant" })');
+  await sleep(700);
+  const bar = await evaluate(`Math.round(document.querySelector('.sel-toolbar').getBoundingClientRect().top)`);
+  check('selection', bar >= 0 && bar < 120, 'filter bar stays visible while scrolling', bar);
 
   const product = await evaluate(`document.querySelector('#sel-shop .sel-card a[href]').href`);
   await go(sitePath(product));
@@ -441,10 +445,13 @@ await section('selection', async () => {
 
   await viewport(390, 844, true);
   await go('/ro/selectie/');
-  await click('.sel-burger');
-  check('selection', await waitFor(`!document.getElementById('sel-drawer').hidden`), 'mobile drawer opens');
+  await click('#nav-hamburger');
+  check('selection', await waitFor(`document.getElementById('mobile-menu').classList.contains('is-open')`) && await evaluate(`document.querySelectorAll('.mobile-menu-group a').length`) > 2, 'phone menu opens and lists the shop categories');
   await key('Escape');
-  check('selection', await evaluate(`document.getElementById('sel-drawer').hidden`), 'mobile drawer closes on Escape');
+  check('selection', await evaluate(`!document.getElementById('mobile-menu').classList.contains('is-open')`), 'phone menu closes on Escape');
+  await click('#nav-hamburger');
+  await click('#mobile-menu [data-lang=en]');
+  check('selection', await waitFor(`location.pathname === ${JSON.stringify(BASE + 'selection/')}`, 8000), 'RO -> EN language switch in the shop');
 });
 
 /* ── 6. Fallbacks ── */

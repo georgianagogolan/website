@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { webpSize } from './webp-size.mjs';
+import { fillLayout } from './layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, '_site');
@@ -25,7 +26,8 @@ const SKIP_FILES = new Set([
 ]);
 
 /* 1. The Selection pages, menu.json, sitemap and llms.txt blocks (branches without the shop skip this) */
-if (fs.existsSync(path.join(ROOT, 'selection-data/section.json'))) {
+const hasShop = fs.existsSync(path.join(ROOT, 'selection-data/section.json'));
+if (hasShop) {
   execFileSync(process.execPath, [path.join(ROOT, 'tools/build-selection.mjs')], { stdio: 'inherit' });
 }
 
@@ -43,7 +45,7 @@ for (const name of fs.readdirSync(ROOT)) {
   });
 }
 
-/* 3. Post-process HTML: cache-busting hashes, responsive images, 404 base path */
+/* 3. Post-process HTML: shared header and footer (tools/layout.mjs), cache-busting hashes, responsive images, 404 base path */
 const hashCache = new Map();
 function fileHash(file) {
   if (!hashCache.has(file)) {
@@ -71,9 +73,17 @@ function sizesFor(context) {
 
 let hashed = 0;
 let responsive = 0;
+const layoutErrors = [];
 function processHtml(file) {
   const dir = path.dirname(file);
   let html = fs.readFileSync(file, 'utf8');
+
+  const name = path.relative(OUT, file).split(path.sep).join('/');
+  if (name !== '404.html') {
+    const page = fillLayout(html, '/' + name.replace(/index\.html$/, ''), hasShop);
+    html = page.html;
+    page.problems.forEach((p) => layoutErrors.push(`${name} ${p}`));
+  }
 
   html = html.replace(/\b(href|src)="([^"]+?\.(?:css|js))(?:\?v=[^"]*)?"/g, (match, attr, url) => {
     if (!isLocal(url)) return match;
@@ -120,6 +130,11 @@ let pages = 0;
 for (const file of htmlFiles(OUT)) {
   processHtml(file);
   pages++;
+}
+
+if (layoutErrors.length) {
+  console.error('\nThe site was NOT built correctly. Please fix:\n' + layoutErrors.map((e) => '  ✗ ' + e).join('\n') + '\n');
+  process.exit(1);
 }
 
 console.log(`Site built in _site/: ${pages} pages, ${hashed} asset links versioned, ${responsive} images made responsive (base path ${BASE}).`);
