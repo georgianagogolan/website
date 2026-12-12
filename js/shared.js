@@ -356,6 +356,7 @@ const GG = (function () {
       { t: ro ? 'Colaborări' : 'Collaborations', u: base + '/#proof', k: P },
       { t: 'Contact', u: base + '/#contact', k: P },
       { t: ro ? 'Politică de confidențialitate' : 'Privacy Policy', u: base + '/privacy-policy/', k: P },
+      { t: ro ? 'Case pe structură metalică — Case MEXI' : 'Steel frame houses — Case MEXI', u: art('case-pe-structura-metalica'), k: J },
       { t: 'Abau Metal Decor', u: art('abau-metal-decor'), k: J },
       { t: 'BIFE-SIM 2026', u: art('bife-sim-2026'), k: J },
       { t: 'Mihai Gurei — Milano Design Week', u: art('mihai-gurei-interview'), k: J },

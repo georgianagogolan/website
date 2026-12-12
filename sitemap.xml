@@ -30,7 +30,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/designingladolcevita/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/designingladolcevita/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/designingladolcevita/"/>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -41,7 +41,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/designingladolcevita/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/designingladolcevita/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/designingladolcevita/"/>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -858,6 +858,28 @@
     <priority>0.6</priority>
   </url>
   <!-- selection:end -->
+
+  <!-- Case MEXI — EN -->
+  <url>
+    <loc>https://georgianagogolan.com/designingladolcevita/case-pe-structura-metalica/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/designingladolcevita/case-pe-structura-metalica/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/designingladolcevita/case-pe-structura-metalica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/designingladolcevita/case-pe-structura-metalica/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Case MEXI — RO -->
+  <url>
+    <loc>https://georgianagogolan.com/ro/designingladolcevita/case-pe-structura-metalica/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgianagogolan.com/designingladolcevita/case-pe-structura-metalica/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://georgianagogolan.com/ro/designingladolcevita/case-pe-structura-metalica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgianagogolan.com/designingladolcevita/case-pe-structura-metalica/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- Abau Metal Decor — EN -->
   <url>
